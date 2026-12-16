@@ -1,0 +1,71 @@
+file: NPU_AI_Reproduce\read.md  (Markdown, Chinese)
+
+== AI-tell candidates (read.md) ==
+  [verify] worklog                12  evaluate_hybrid.py x2, reference_summary.json x1, train_ai_ito_generator.py x1, hybrid_validation_corrected.json x1, config_comparison.json x1, compare_python_c.py x1, python_c_consistency.json x1, export_firmware_weights.py x1, package_reproduce.py x1, package_audit.json x1, uart.py x1
+  [verify] zh_figurative_or_technical 6  �ջ� x6
+  [verify] zh_scope               2  �״� x1, ֤�� x1
+  [verify] zh_translationese      1  ��˵�� x1
+  [verify] zh_worklog             12  �ű� x7, ������� x4, �����Լ�� x1
+  no remove-type candidates
+
+== Evidence placeholders to fill ==
+  none
+
+== Coined labels (SKILL.md Rule 2; keep established terms, replace or report the rest) ==
+  no definition or citation: 3
+      ���ٱջ�                           x1  line 274: ![AI��>>���ٱջ�<<���](figures/09_hybrid_closed_loop.png)
+      ����Э��                           x1  line 316: `app.c`������>>����Э��<<������ 10 �뻺�塢��������LCD �� CSV ��λ����������
+      ���߱ջ�                           x2  line 270: �� 4.3 >>���߱ջ�<<���
+
+== Sentence patterns (candidates; see SKILL.md Rule 4) ==
+  adjacent sentences with one skeleton (4.3)                 3 adjacent pairs; runs of 3+ listed
+  clauses with 2+ �ٺ� (4.5, keep content lists)               23
+      line 3: �ڶ���Ŀ¼ `NPU_AI_Reproduce` �и����ĵ緢����CVAE ģ�����ɡ��������ģ���ںϡ������ NPU ������LCD ...
+      line 5: ÿ��������Դ��������������ԡ�����������ʵ�����֤
+      line 9: ���������ࡢʮ����������λ�����ʺ�����ͼ | | 3. CVAE ģ��ѵ�� | ����� | �Ѷ������� 240 ��ѵ��
+      line 9: ������� Python/C ȫ������ֵ�Ƚ� | | 8. CubeIDE Release ���� | ����� | �������̸��� Rele...
+      line 123: �������� ?M?��?M?��?M? ���ص���ϵ��ֱ�Ӷ�ȡ���� `ecg_generator_presets.h`
+      line 139: �ٱ��� 10 �롢12 ������ÿ���� 5000 �������
+      line 198: ѵ����¼�� NORM��MI��STTC��CD��HYP ��������Ϊ 45��14��14��5��6
+      line 198: ��֤��¼����Ϊ 11��4��3��1��1
+      line 216: ����ʧ�ɲ��ξ�����������λ������˵�Լ���� KL ɢ�����
+      line 244: ��ͬ��ϣ�����̶����ݡ�������ӡ�����͵�ǰ���������ظ�������ͬһģ���ļ�
+      line 272: �ջ�����ʹ������ѵ���� ONNX����̼���ͬ�� C ������������� C Ԥ�����Ͷ���������ģ��
+      line 278: ��ϸ���ʡ���ֵ�����ñ�����ÿ����������� `fusion/hybrid_validation_corrected.json`
+      line 296: STM32N647X0HxQ��VFBGA264��SMPS
+      line 296: ��Ϊ 200 MHz ����ֵ | | FSBL | MX25UM25645G �� `.ioc` �� FSBL ���ӽű� SHA256 ...
+      line 313: xorshift32��Euler�CMaruyama ���¡�ʮ������ӳ�䡢AI ģ��ѭ����ֵ����������״̬
+      ... 8 more
+  paragraph opens with a comment, no referent (4.7)          0
+  consecutive paragraphs opening with a signpost (4.8)       0
+  paragraphs crowded with semicolons or asides (Rule 3)      2
+      line 9: 4 semicolon(s), 0 aside(s): | �׶� | ״̬ | ��ǰ��� | |---|---|---| | 1. ������� | ����� | �Ѽ�¼ʵ�ʰ�...
+      line 296: 5 semicolon(s), 0 aside(s): | ������ | �ȽϽ�� | |---|---| | оƬ�빩�� | `.ioc` ��ȫ��ͬ��STM32N647X...
+  line ending in a colon before a list (4.2; verify)         1
+      line 312: ����Դ�븱��λ�� `c_implementation`��
+  ordinal headings, 3+ in a row (4.6; not manuscript numbering) 0
+
+== Dashes used as punctuation ==
+  none
+
+== Sentences ==
+  over 90 characters: 16 of 157 sentences
+      line 3 (91 characters): ����¼������ `NPU_AI` ���չ��̳������ڶ���Ŀ¼ `NPU_AI_Reproduce` �и����ĵ緢����CVAE ģ�����ɡ��������ģ���ںϡ������ NPU ������LCD ��ʾ�ʹ�����λ����
+      line 9 (505 characters): | �׶� | ״̬ | ��ǰ��� | |---|---|---| | 1. ������� | ����� | �Ѽ�¼ʵ�ʰ汾��·�������� CubeMX δ�������ʵ��¼ | | 2. Python ��ѧ...
+      line 49 (113 characters): | ���� | ʵ�ʰ汾 | |---|---| | Python | 3.14.7 | | NumPy | 2.5.3 | | SciPy | 1.18.1 | | PyTorch | 2.14...
+      line 70 (458 characters): | ���� | �汾��״̬ | ·�� | |---|---|---| | STM32CubeIDE | ��װĿ¼��ʶ 2.2.0 | `C:\ST\STM32CubeIDE_2.2.0\STM32...
+      line 149 (155 characters): | ��� | ��Сֵ��mV�� | ���ֵ��mV�� | |---|---:|---:| | NORM | -0.141803 | 0.267688 | | MI | -0.348369 | 0.9...
+      line 286 (129 characters): �Ա������µ����� ONNX �ֱ�ִ�� CPU �� Neural-ART ������������������� `logs/05_stedgeai_cpu.txt` �� `logs/05_stedgeai_npu...
+      line 294 (153 characters): ���ʹ�ñ���ԭʼ `NPU/SoftwarePackage/.../998_ECG250_BoardPP` ��Ϊԭ 250 Hz ���̣��� `NPU_AI` �������Ϲ��̱Ƚϣ������ `conf...
+      line 296 (460 characters): | ������ | �ȽϽ�� | |---|---| | оƬ�빩�� | `.ioc` ��ȫ��ͬ��STM32N647X0HxQ��VFBGA264��SMPS��VDDIO2/3 Ϊ 1.8 V | | ...
+      line 318 (119 characters): ���� C/Python �������ȽϽű�Ϊ `c_implementation/compare_python_c.py`����������ͬһ�̼�Դ������ `generator_host.dll`��ʹ��...
+      line 318 (111 characters): ����� C �����������΢���ٻ���Ϊ mV ��������Χһ�£���������� `c_implementation/python_c_consistency.json` �� `logs/07_pytho...
+      line 322 (92 characters): Ϊ�˲��޸�ԭ���̣����չ��̸��Ƶ� `cubeide_build/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP`��
+      line 324 (94 characters): �״ε�����Ŀ¼�㼶���㣬������Դ�Ҳ��� `stm32_lcd.c`����ԭ���̵� `PARENT-5-PROJECT_LOC` �㼶�ָ�Ŀ¼���ַ���ȱ�ٹ��� `Drivers/BSP/UART`��
+      line 331 (111 characters): ������־Ϊ `logs/08_cubeide_release_build.txt`�����︴�Ƶ� `firmware/build_outputs`������ ELF��818,040 B����BIN��48...
+      line 331 (98 characters): MAP �� `objects.list` �пɼ�� `ecg_generator.o`��`ai_ito_decoder.o`��`ecg250_protocol.o` �� `app.o`��֤������...
+      line 335 (115 characters): ʵ�ʽ��Ϊ 110,080 B��SHA256 Ϊ `611feec1a29b75c97ed6afc3587e9c90f5f28d09f86a892abb989d463345e9ea`��CRC32...
+      line 343 (116 characters): ȫ���ֶε�ַ�͸��ļ���ϣ�� `firmware/complete_hex/package_audit.json`��������־Ϊ `logs/09_export_weights.txt` �� `lo...
+
+== Structure ==
+  top-level headings in main text: 1

@@ -1,0 +1,10 @@
+2026-12-16
+Attempted twice:
+git clone --depth 1 --filter=blob:none --sparse https://github.com/wwq22ya-22/ptbxl-ecg-analysis.git NPU_AI_Reproduce/reference_repo
+
+Both attempts failed with:
+fatal: unable to access 'https://github.com/wwq22ya-22/ptbxl-ecg-analysis.git/':
+Failed to connect to github.com:443 over proxy 127.0.0.1: Could not connect to server
+
+The requested reference_复现记录.md had already been downloaded earlier and is preserved at the reproduction root.
+For the configuration comparison, the local original 250 Hz project under NPU/ was used instead.

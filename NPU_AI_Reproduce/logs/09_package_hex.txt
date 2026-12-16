@@ -1,0 +1,43 @@
+{
+  "weights_crc_verified": true,
+  "overlap_count": 0,
+  "ranges": [
+    {
+      "start": "0x70000000",
+      "end_exclusive": "0x70007060",
+      "file": "01_FSBL_AI_MX25.hex"
+    },
+    {
+      "start": "0x70010000",
+      "end_exclusive": "0x7002ae00",
+      "file": "04_AI_Ito_generator_weights.hex"
+    },
+    {
+      "start": "0x70100400",
+      "end_exclusive": "0x70176580",
+      "file": "02_N647_ECG_AI_ITO_CONTINUOUS_application.hex"
+    },
+    {
+      "start": "0x70180000",
+      "end_exclusive": "0x70646a41",
+      "file": "03_ECG250_NPU_weights.hex"
+    },
+    {
+      "start": "0x70650000",
+      "end_exclusive": "0x70b16a41",
+      "file": "03_ECG250_NPU_weights.hex"
+    },
+    {
+      "start": "0x70b20000",
+      "end_exclusive": "0x70fe6a41",
+      "file": "03_ECG250_NPU_weights.hex"
+    }
+  ],
+  "sha256": {
+    "00_N647_ECG_AI_ITO_CONTINUOUS_ALL.hex": "0e2fc052c58bb91a526fce60f80116442cd7fade0ab4ce6dd11e433bcd7b8407",
+    "01_FSBL_AI_MX25.hex": "d3f77684ec78f8db776f1d84e5d9d1ec13a8951f2aa3c19e00b666eafa105392",
+    "02_N647_ECG_AI_ITO_CONTINUOUS_application.hex": "044487d8223c962c59782a31bd6ff07349941a47ecd2ddca457ba009caab10e6",
+    "03_ECG250_NPU_weights.hex": "f3a326fa3237039c5d761672d4da21a2f5e341b143b8b9b77ff56aeca33b2f5e",
+    "04_AI_Ito_generator_weights.hex": "3a380a63041dd4d17458b7bd7a7ed12f9560e1170c12f3678c7f050deb88ff0a"
+  }
+}
