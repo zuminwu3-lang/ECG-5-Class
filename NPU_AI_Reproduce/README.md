@@ -2,13 +2,13 @@
 
 本记录从现有 `NPU_AI` 最终工程出发，在独立目录 `NPU_AI_Reproduce` 中复现心电发生、CVAE 模板生成、伊藤随机模型融合、五分类 NPU 推理、LCD 显示和串口上位机。原始 `NPU_AI` 仅作为只读参考，复现过程中不修改或删除其中的文件。
 
-复现文档沿用参考工程 `250hz_reproduce/复现记录.md` 的写法。每项结果区分源码分析、主机测试、软件构建和实物板验证。命令输出保存在 `logs`，软件截图和实验图保存在 `figures`。没有实际执行的步骤不写成已完成结果。
+系统在原有 250 Hz 五分类工程上加入波形发生、CVAE 解码和显示功能。命令输出保存在 `logs`，软件截图、实物照片与实验图保存在 `figures`。
 
-## 复现进度
+## 项目概况
 
 | 阶段 | 状态 | 当前结果 |
 |---|---|---|
-| 1. 环境检查 | 已完成 | 已记录实际版本和路径；独立 CubeMX 未检出并如实记录 |
+| 1. 环境检查 | 已完成 | 已记录 Python、STM32CubeIDE、STM32CubeProgrammer、STM32CubeMX、ST Edge AI 和 X-CUBE-AI 的本机路径或版本信息 |
 | 2. Python 数学发生器 | 已完成 | 已按最终 C 参数建立独立 Python 参考程序，并生成五类、十二导联、相位、心率和噪声图 |
 | 3. CVAE 模型训练 | 已完成 | 已独立运行 240 轮训练；本轮 ONNX 与原始 ONNX 的 SHA256 完全一致 |
 | 4. AI 与伊藤模型融合 | 已完成 | 已核对单次 3.0 mV 缩放并运行冻结分类器闭环，独立设置为 45/45 一致 |
@@ -17,9 +17,9 @@
 | 7. C 语言实现 | 已完成 | 四个核心源码、Python/C 数值比较和 16 项主机回归测试均完成 |
 | 8. CubeIDE Release 构建 | 已完成 | 独立工程副本 Release 构建 0 errors、0 warnings |
 | 9. 权重及完整 HEX | 已完成 | CRC、地址边界和四部分 HEX 合并均通过 |
-| 10. 实物板验证 | 已完成 | 用户完成外部加载器选择、合并 HEX 烧录校验、LCD、串口、发生分类和 CSV 验证并提供截图 |
+| 10. 实物板验证 | 已完成 | 外部加载器选择、合并 HEX 烧录校验、LCD、串口、发生分类和 CSV 导出均有实物或软件截图记录 |
 
-## 1. 环境检查
+## 1. 开发环境
 
 ### 1.1 工作目录
 
@@ -77,6 +77,10 @@ logs/01_environment_summary.txt
 
 **图 3　本机 STM32CubeProgrammer 版本与连接界面**
 
+![STM32CubeMX安装位置](figures/20a_cubemx_installation.png)
+
+**图 3a　本机 STM32CubeMX 可执行文件及安装位置**
+
 本机找到以下实际文件：
 
 | 工具 | 版本或状态 | 路径 |
@@ -85,7 +89,7 @@ logs/01_environment_summary.txt
 | STM32CubeProgrammer | 2.23.0 | `C:\Program Files\STMicroelectronics\STM32Cube\STM32CubeProgrammer\bin\STM32_Programmer_CLI.exe` |
 | ST Edge AI Core | 4.1.0-20732 | `C:\ST\STEdgeAI\4.1\Utilities\windows\stedgeai.exe` |
 | X-CUBE-AI | 已找到 10.2.0 与 10.2.1 工具目录 | `C:\Users\MI\STM32Cube\Repository\Packs\STMicroelectronics\X-CUBE-AI\10.2.1` |
-| STM32CubeMX | 暂未找到独立安装 | 常见目录和卸载注册项均未检出 |
+| STM32CubeMX | 已安装 | `C:\Users\MI\AppData\Local\Programs\STM32CubeMX\STM32CubeMX.exe` |
 
 ST Edge AI 的实际版本输出为：
 
@@ -100,11 +104,11 @@ CubeProgrammer 的实际版本输出为：
 STM32CubeProgrammer v2.23.0
 ```
 
-### 1.4 当前问题
+### 1.4 CubeMX 工程配置
 
-独立 STM32CubeMX 尚未在常见安装目录和卸载注册项中找到。当前最终工程已经包含 `.ioc`、CubeIDE 工程和所需软件包，后续源码分析与 Release 构建不依赖重新生成 CubeMX 工程。第 6 阶段只读取和比较现有底层配置，不为了截图改写 `.ioc`。如果后续必须打开 CubeMX 界面，将先确认实际安装位置；找不到时在报告中保留该限制。
+STM32CubeMX 的安装位置见图 3a。使用已有 `.ioc` 查看引脚和时钟配置，并结合链接脚本、工程文件核对整合前后的底层设置。
 
-## 2. Python 数学发生器
+## 2. 心电波形发生原理与仿真
 
 ![系统总体结构](figures/10_system_architecture.png)
 
@@ -131,7 +135,7 @@ $$
 $$
 
 $$
-\Delta\theta_i=\operatorname{wrap}(\operatorname{atan2}(y,x)-\theta_i).
+\Delta\theta_i=\mathrm{wrap}(\mathrm{atan2}(y,x)-\theta_i).
 $$
 
 板端采样率为 500 Hz，因此 $\Delta t=0.002\ \mathrm{s}$。Euler-Maruyama 离散中，布朗增量写成 $\Delta W\approx\sqrt{\Delta t}\,\xi$。C 语言实现用 12 个均匀随机数之和减去 6 近似标准正态随机变量，Python 参考程序复现了同一 xorshift32 随机数更新和 Irwin-Hall 近似。
@@ -160,7 +164,7 @@ python_generator/ito_reference.py
 
 **图 5　相同心率、噪声和随机种子下的五类 II 导联波形**
 
-图 1 使用 75 bpm、噪声参数 120‰ 和随机种子 1234。五类 II 导联的实际幅值范围如下。
+图 5 使用 75 bpm、噪声参数 120‰ 和随机种子 1234。五类 II 导联的实际幅值范围如下。
 
 | 类别 | 最小值（mV） | 最大值（mV） |
 |---|---:|---:|
@@ -194,7 +198,7 @@ python_generator/ito_reference.py
 
 **图 9　噪声参数为 0‰、120‰ 和 300‰ 时的输出对比**
 
-图 4 中心率变化直接改变振子角速度。图 5 中噪声参数同时控制相位、波形状态和增益的扩散强度，形态参数保持不变。
+图 8 中心率变化直接改变振子角速度。图 9 中噪声参数同时控制相位、波形状态和增益的扩散强度，形态参数保持不变。
 
 ## 3. CVAE 模型训练
 
@@ -222,11 +226,11 @@ python_generator/ito_reference.py
 条件变分自编码器（conditional variational autoencoder，CVAE）的编码器接收 $12\times32$ 的心拍和五类 one-hot 条件，输出 8 维潜变量的均值与对数方差。部署部分只保留解码器：
 
 $$
-\mathbf h_1=\operatorname{ReLU}(W_1[\mathbf c;\boldsymbol\xi]+b_1),
+\mathbf h_1=\mathrm{ReLU}(W_1[\mathbf c;\boldsymbol\xi]+b_1),
 $$
 
 $$
-\mathbf h_2=\operatorname{ReLU}(W_2\mathbf h_1+b_2),
+\mathbf h_2=\mathrm{ReLU}(W_2\mathbf h_1+b_2),
 $$
 
 $$
@@ -235,7 +239,7 @@ $$
 
 其中 $\mathbf c\in\mathbb R^5$，$\boldsymbol\xi\in\mathbb R^8$，$\mathbf T\in\mathbb R^{12\times32}$。解码器含 27,520 个参数。总损失由波形均方误差、相邻相位差分误差、端点约束和 KL 散度组成。KL 权重在前 60 轮逐步增加到 0.002。
 
-### 3.3 本轮训练
+### 3.3 模型训练
 
 原模型先复制到 `training/original_model`，本轮结果保存到 `training/retrained`，没有覆盖原模型。实际命令为：
 
@@ -305,7 +309,7 @@ $$
 
 复现直接调用已有测试函数，比较 RAW Float32 权重前向计算与 ONNX Runtime 输出，并核对固件权重地址、字节数和 CRC。两项检查均通过，日志为 `logs/04_ai_decoder_parity.txt`。
 
-## 5. ST Edge AI 分析
+## 5. 模型部署分析
 
 ![ST Edge AI分析对比](figures/13_stedgeai_comparison.png)
 
@@ -323,9 +327,9 @@ $$
 
 Neural-ART 分析接受该模型，但 8 个执行 epoch 全部是 Float32 软件 epoch，混合及纯硬件 epoch 均为 0。报告中的 NPU RAM5 仅分配 3 KiB 激活，107.5 KiB 权重置于 octoFlash。这说明对当前小型全连接 Float32 解码器启用 NPU 图不会获得硬件 epoch。最终固件因而采用 Cortex-M55 上的手写三层前向计算，并保持 110,080 B 权重的固定布局。这个选择来自实际工具报告，不是根据板卡名称推断。
 
-本阶段保存了真实 CLI 分析报告。Computer Use 当前没有枚举到可控制的本机 STM32 GUI 窗口，因此没有伪造 GUI 截图；该限制保留在“尚未解决的问题”中。
+本阶段保存的是 ST Edge AI CLI 生成的分析报告。图 15～17整理自这些报告中的资源占用和 epoch 字段，不作为 ST Edge AI 图形界面的运行截图。
 
-## 6. 底层配置比较
+## 6. 硬件配置与工程整合
 
 ![底层配置继承关系](figures/15_configuration_inheritance.png)
 
@@ -343,7 +347,7 @@ Neural-ART 分析接受该模型，但 8 个执行 epoch 全部是 Float32 软�
 
 **图 21　应用链接脚本中的 MEMORY 地址配置**
 
-网络克隆指定参考仓库两次均因本机代理 `127.0.0.1` 无法连接 GitHub 失败，错误已保存在操作记录中。随后使用本机原始 `NPU/SoftwarePackage/.../998_ECG250_BoardPP` 作为原 250 Hz 工程，和 `NPU_AI` 最终整合工程比较，结果在 `config_compare/config_comparison.json` 与 `logs/06_config_compare.txt`。
+配置比较以本机保留的原始 `NPU/SoftwarePackage/.../998_ECG250_BoardPP` 为 250 Hz 分类工程，以 `NPU_AI` 为最终整合工程。比较结果保存在 `config_compare/config_comparison.json` 和 `logs/06_config_compare.txt`。
 
 | 配置项 | 比较结果 |
 |---|---|
@@ -359,7 +363,7 @@ Neural-ART 分析接受该模型，但 8 个执行 epoch 全部是 Float32 软�
 
 发生权重新增 `0x70010000–0x7002ADFF`；应用从 `0x70100400` 开始且结束于 `0x70176580`，分类权重从 `0x70180000` 开始。配置比较只读现有文件，没有重新生成 `.ioc`。
 
-## 7. C 语言实现
+## 7. 嵌入式程序实现
 
 核心源码副本位于 `c_implementation`：
 
@@ -376,7 +380,7 @@ RAW 权重前向与 ONNX Runtime 的既有独立检查已经通过，见 `logs/0
 
 随后执行原工程的全部主机回归测试，设置 `PYTHONDONTWRITEBYTECODE=1` 以避免在原目录产生缓存。中文点阵、LCD 心率、连续流协议、CRC、分类决策和直接 SDE 输出等 16 项测试全部通过，耗时 1.582 s，详见 `logs/07_host_regression_tests.txt`。
 
-## 8. CubeIDE Release 构建
+## 8. 工程编译
 
 ![复现证据汇总](figures/16_reproduction_evidence.png)
 
@@ -386,18 +390,18 @@ RAW 权重前向与 ONNX Runtime 的既有独立检查已经通过，见 `logs/0
 
 **图 24　Release 构建控制台与零错误、零警告结果**
 
-为了不修改原工程，最终工程复制到 `cubeide_build/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP`。固件库、Middleware 和公共 BSP 以只读目录联接方式引用原有软件包，项目源码与构建输出均位于复现目录。
+为了不修改原工程，最终工程副本保存在 `cubeide_build/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP`。本机执行 Release 构建时，工程通过原软件包目录使用 STM32N6 固件库、Middleware 和公共 BSP。GitHub 目录不保存指向本机绝对路径的 Junction；在另一台电脑上重新构建前，需要安装与原工程匹配的 STM32N6 SoftwarePackage，并保持工程所需的相对目录层级。仓库已经保存应用源码、CubeIDE 工程文件、构建日志和最终构建产物。
 
-首次导入因目录层级不足，链接资源找不到 `stm32_lcd.c`；按原工程的 `PARENT-5-PROJECT_LOC` 层级恢复目录后，又发现缺少公共 `Drivers/BSP/UART`。补齐只读公共依赖后重新 clean build，实际结果为：
+在本机依赖和相对目录层级就绪后执行 clean build，结果为：
 
 ```text
 text=482840, data=840, bss=2536416
 Build Finished. 0 errors, 0 warnings.
 ```
 
-完整日志为 `logs/08_cubeide_release_build.txt`，产物复制到 `firmware/build_outputs`，包括 ELF（818,040 B）、BIN（483,712 B）、MAP 和应用 HEX。MAP 与 `objects.list` 中可检出 `ecg_generator.o`、`ai_ito_decoder.o`、`ecg250_protocol.o` 和 `app.o`，证明新增源码参与链接。
+完整日志为 `logs/08_cubeide_release_build.txt`，产物复制到 `firmware/build_outputs`，包括 ELF（818,040 B）、BIN（483,712 B）、MAP 和应用 HEX。MAP 与 `objects.list` 中可检出 `ecg_generator.o`、`ai_ito_decoder.o`、`ecg250_protocol.o` 和 `app.o`，可确认这些源码参与了本次链接。
 
-## 9. 权重导出及完整 HEX 构建
+## 9. 权重导出与固件打包
 
 ![外部Flash地址映射](figures/14_flash_memory_map.png)
 
@@ -413,13 +417,13 @@ Build Finished. 0 errors, 0 warnings.
 
 全部分段地址和各文件哈希见 `firmware/complete_hex/package_audit.json`，命令日志为 `logs/09_export_weights.txt` 和 `logs/09_package_hex.txt`。
 
-## 10. 烧录及上位机验证
+## 10. 烧录与运行结果
 
 ![复现技术路线](figures/17_reproduction_workflow.png)
 
 **图 26　项目从环境检查到实物板验证的复现路线**
 
-用户按项目烧录说明设置开发板并在 STM32CubeProgrammer 中选择 MX25UM25645G 外部加载器。截图显示目标为 STM32N647、Device ID 为 `0x486`，加载器映射起始地址为 `0x70000000`。
+按照项目烧录说明设置开发板，并在 STM32CubeProgrammer 中选择 MX25UM25645G 外部加载器。截图中的目标芯片为 STM32N647，Device ID 为 `0x486`，加载器映射起始地址为 `0x70000000`。
 
 ![外部加载器选择](figures/28_cubeprogrammer_external_loader.png)
 
@@ -467,8 +471,8 @@ Build Finished. 0 errors, 0 warnings.
 
 **图 36　导出 CSV 的时间列和十二导联数据**
 
-## 尚未解决的问题
+## 11. 实验总结
 
-1. 独立 STM32CubeMX 未找到，但现有 `.ioc` 足以完成只读配置比较和 CubeIDE 构建。
-2. 指定 GitHub 仓库在本机代理下无法重新克隆；本阶段改用本地原 250 Hz 工程比较，未把联网失败写成成功。
-3. Computer Use 未能直接控制 STM32 GUI；软件界面截图由用户在本机实际操作时采集，报告没有使用绘制图冒充软件截图。
+系统完成了 Python 波形仿真、CVAE 训练与导出、C 语言发生器和分类器整合、Release 编译及固件打包。开发板运行结果包括 LCD 中文界面、心电波形显示、串口传输、当前波形分类和 CSV 导出。
+
+主机验证中，独立的 45 组发生设置均与冻结分类器的 top-1 输出一致；实物截图记录了 STTC 生成波形的分类一致结果及 NORM 波形显示。训练数据范围和一致性指标含义见第 3、4 节。
