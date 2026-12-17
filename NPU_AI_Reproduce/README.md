@@ -1,27 +1,29 @@
 # STM32N647 心电发生与分类系统复现记录
 
-本记录从现有 `NPU_AI` 最终工程出发，在独立目录 `NPU_AI_Reproduce` 中复现心电发生、CVAE 模板生成、伊藤随机模型融合、五分类 NPU 推理、LCD 显示和串口上位机。原始 `NPU_AI` 仅作为只读参考，复现过程中不修改或删除其中的文件。
+本项目以已经能够在 STM32N647 上运行的心电五分类工程为基础，开发可调参数的心电波形发生功能，并把生成数据接入原有分类流程。新增工作包括编写随机动力学发生器、训练 CVAE 心拍模型、编写板端解码器，以及扩展串口协议、LCD 页面和电脑操作面板。
 
-系统在原有 250 Hz 五分类工程上加入波形发生、CVAE 解码和显示功能。命令输出保存在 `logs`，软件截图、实物照片与实验图保存在 `figures`。
+记录按功能开发的依赖顺序组织：建立工作目录 → 编写数学发生器 → 编写并运行训练程序 → 实现 AI 与伊藤模型融合 → 编写板端 C 模块 → 修改分类接口和显示程序 → 编译、打包和上板测试。各阶段说明文件如何建立、代码负责什么以及怎样测试。已有源码、日志和图片用于核对实现和结果；目录名称采用当前归档名称，不据此推断早期开发时的文件名称或逐日操作顺序。
+
+原五分类实现参考[组员的 STM32N647 五分类记录](https://github.com/wwq22ya-22/ptbxl-ecg-analysis/blob/main/250hz_reproduce/复现记录.md)。分类工程提供预处理、三模型推理、启动和板级驱动。本记录重点说明在这些基础上新增和修改的代码。当前完成版 `NPU_AI` 保留不动，开发过程和成果集中记录在 `NPU_AI_Reproduce`；命令输出存入 `logs`，软件截图、实物照片与实验图存入 `figures`。
 
 > 路径约定：正文中的文件路径从 `NPU_AI_Reproduce` 起算；PowerShell 命令从其上一级工作区执行。下文 `<应用工程>` 指 `cubeide_build/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP`。命令按现有脚本入口整理，运行结果引用本次保存的日志。
 >
 > 本项目从已能运行的 N647 分类工程继续整合。分类模型、预处理、FSBL 和板级驱动沿用原工程；新增部分包括伊藤发生器、CVAE 解码器、发生与分类接口、LCD 和串口交互。原工程中的公共驱动和工具依赖保留在同级 `NPU_AI` 中。
 
-## 项目概况
+## 开发内容与文件来源
 
-| 阶段 | 状态 | 当前结果 |
+| 类型 | 文件或模块 | 获得方式 |
 |---|---|---|
-| 1. 环境检查 | 已完成 | 已记录 Python、STM32CubeIDE、STM32CubeProgrammer、STM32CubeMX、ST Edge AI 和 X-CUBE-AI 的本机路径或版本信息 |
-| 2. Python 数学发生器 | 已完成 | 已按最终 C 参数建立独立 Python 参考程序，并生成五类、十二导联、相位、心率和噪声图 |
-| 3. CVAE 模型训练 | 已完成 | 已独立运行 240 轮训练；本轮 ONNX 与原始 ONNX 的 SHA256 完全一致 |
-| 4. AI 与伊藤模型融合 | 已完成 | 已核对单次 3.0 mV 缩放并运行冻结分类器闭环，独立设置为 45/45 一致 |
-| 5. ST Edge AI 分析 | 已完成 | CPU/NPU 两条命令均完成；NPU 分析为 8 个纯软件 epoch、0 个硬件 epoch |
-| 6. 底层配置比较 | 已完成 | 本机原 250 Hz 工程与整合工程逐文件比较完成 |
-| 7. C 语言实现 | 已完成 | 四个核心源码、Python/C 数值比较和 16 项主机回归测试均完成 |
-| 8. CubeIDE Release 构建 | 已完成 | 独立工程副本 Release 构建 0 errors、0 warnings |
-| 9. 权重及完整 HEX | 已完成 | CRC、地址边界和四部分 HEX 合并均通过 |
-| 10. 实物板验证 | 已完成 | 外部加载器选择、合并 HEX 烧录校验、LCD、串口、发生分类和 CSV 导出均有实物或软件截图记录 |
+| 继承的分类基础 | 分类模型、`ecg_preprocess.c`、FSBL、HAL/BSP、链接脚本、原串口收发基础 | 从可运行的分类工程保留，继续使用其输入格式和推理入口 |
+| 新编写的数学程序 | `python_generator/ito_reference.py` | 将随机微分方程写成离散迭代，增加导联映射与绘图函数 |
+| 新编写的训练程序 | `training/train_ai_ito_generator.py` | 编写数据划分、心拍提取、CVAE、损失函数、训练循环和 ONNX 导出 |
+| 新编写的板端模块 | `ecg_generator.c/.h`、`ecg_generator_presets.h`、`ai_ito_decoder.c/.h`、`ecg_lcd_ui.c/.h` | 在应用源码目录建立文件，分别实现发生、解码和显示 |
+| 在原代码上修改 | `app.c`、`ecg250_protocol.c`、CubeIDE `.project` | 增加发生命令、当前波形缓冲、分类接口与新增源码链接 |
+| 电脑端扩展 | `hardware_validation/uart.py` | 使用原串口通信模块，编写生成、显示、分类、缩放和 CSV 保存界面 |
+| 新编写的测试和打包程序 | `compare_python_c.py`、`evaluate_hybrid.py`、`export_firmware_weights.py`、`package_reproduce.py` | 分别组织数值测试、闭环测试、权重导出和固件合并 |
+| 程序运行后生成 | `.pt`、`.onnx`、RAW、分析报告、ELF、BIN、MAP、HEX、结果图和 JSON | 由训练、分析、编译、打包或测试生成，不需要手工编写这些二进制文件 |
+
+Python 训练代码负责学习参数。发生器 C 代码、串口接口和显示逻辑需要在应用层编写；训练程序不会自动把这些功能写进 STM32 工程。CubeIDE 把加入工程的 C 源码编译、链接为应用固件，打包脚本再把应用与权重合并。
 
 ## 1. 开发环境
 
@@ -104,18 +106,38 @@ STM32CubeProgrammer v2.23.0
 
 在 STM32CubeMX 中打开原工程的 `.ioc`。使用已有 `.ioc` 查看引脚和时钟配置，并结合链接脚本、工程文件核对整合前后的底层设置。
 
-### 1.5 准备运行目录
+### 1.5 建立新增代码的工作目录
 
-1. 在 PowerShell 中进入上述工作区，确认同级有原工程 `NPU_AI` 和复现目录 `NPU_AI_Reproduce`。
-2. 选择已有 `.venv/Scripts/python.exe` 作为解释器，执行第 1.2 节的导入检查。
-3. 检查 `Samples/fold9_raw_128.npz`、`training/train_ai_ito_generator.py` 和 `c_implementation` 中的源码。
-4. 保留 `training/original_model` 中的原始模型。本次训练脚本的输出目录是 `training/retrained`。
+在资源管理器进入工作区，右键选择“新建 → 文件夹”，输入 `NPU_AI_Reproduce`。也可在工作区 PowerShell 中执行以下建目录命令；它们只建立容器，不会自动产生算法代码。
 
 ```powershell
 Set-Location 'C:\STUDY\ecg5\ptbxl-ecg-analysis-main'
-Test-Path '.\NPU_AI_Reproduce\Samples\fold9_raw_128.npz'
-Test-Path '.\.venv\Scripts\python.exe'
+New-Item -ItemType Directory -Force -Path 'NPU_AI_Reproduce'
+New-Item -ItemType Directory -Force -Path 'NPU_AI_Reproduce/python_generator','NPU_AI_Reproduce/training','NPU_AI_Reproduce/figures','NPU_AI_Reproduce/logs'
 ```
+
+用 VS Code 的 **文件 → 打开文件夹** 打开工作目录，在左侧资源管理器对相应目录右键选择“新建文件”，输入文件名，再写入代码并保存为 UTF-8。例如先在 `python_generator` 下建立 `ito_reference.py`，再在 `training` 下建立 `train_ai_ito_generator.py`。下文依次说明两个文件应写哪些部分。
+
+其余目录随对应任务建立，不需要一开始就拥有完整工程：
+
+| 开始的任务 | 建立的目录 | 放入的内容 |
+|---|---|---|
+| 准备训练数据 | `Samples` | 从原分类工程取得 `fold9_raw_128.npz`；它是输入数据，不是发生器生成的训练成果 |
+| 运行训练 | `training/retrained` | 训练程序输出检查点、ONNX 和训练记录；`original_model` 用于保留已有模型作重复实验比较 |
+| 进行融合测试 | `fusion`、`c_implementation` | 编写测试脚本和 C 主机桥接文件，保存数值比较结果 |
+| 分析部署资源 | `stedgeai/CPU`、`stedgeai/NPU` | ST Edge AI 命令的输出目录 |
+| 接入板端工程 | `cubeide_build/SoftwarePackage` | 保留分类工程的软件包层级，在应用目录添加 C 源码 |
+| 编译与打包 | `firmware/build_outputs`、`firmware/complete_hex` | 保存编译产物与合并烧录文件 |
+| 编写上位机 | `hardware_validation` | 编写 `uart.py`、启动脚本及运行依赖说明 |
+| 核对硬件继承关系 | `config_compare` | 编写配置比较脚本并保存比较结果 |
+
+建立板端副本时，应从原分类工程连同其依赖一起保留 `SoftwarePackage` 层级，包括 `Projects`、`Drivers`、`Middlewares` 和对应 STM32N6 固件库。单独复制 `app.c` 或 `Appli` 文件夹不能构成可编译工程。当前归档中的应用位置是 `cubeide_build/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP`。
+
+### 1.6 是否修改时钟和外设
+
+新增发生功能沿用原分类工程的时钟、供电、USART、XSPI、LCD 底层初始化和链接脚本。修改范围首先限定在应用层，并在第 6 节用配置比较确认。不要为了增加发生器重新生成 CubeMX 工程。
+
+发生算法的 500 Hz 表示每生成一个采样点，模型时间推进 0.002 s；它不是 CPU 主频，也不要求把 MCU 时钟改为 500 Hz。生成计算、串口分帧发送和 LCD 刷新由应用程序协调。是否满足运行要求要通过采样数量、传输完整性和实际运行测试判断。
 
 ## 2. 心电波形发生原理与仿真
 
@@ -151,7 +173,24 @@ $$
 
 最终固件把基线状态锁定为 0，不在波形生成后增加基线滤波。发生参数 $a_i$、$b_i$、$\theta_i$ 和胸导联系数直接读取最终 `ecg_generator_presets.h`，避免 Python 端和板端各维护一份参数。
 
-### 2.2 Python 参考程序
+### 2.2 新建并编写 Python 发生器
+
+在 `python_generator/ito_reference.py` 中先写常量、随机数状态和角度回绕，再写单步方程更新，最后添加导联转换与绘图入口。五类的幅值、宽度、相位和胸导联系数需明确填写。完成 C 移植后，把这组参数集中到 `ecg_generator_presets.h`，Python 通过 `load_presets()` 读取，以便比较两端结果。当前参考程序采用这一共享参数方式，`C_PRESETS` 指向同级 `NPU_AI` 的参数头文件。独立从分类工程开始编写时，先建立自己的五类参数表，再把 `C_PRESETS` 指向新工程中的头文件；不能在尚未编写发生器时假定原分类工程自带这份参数。
+
+下面摘录 `generate()` 中的相位更新。必须保存旧的 x、y，再同时计算两个增量，避免更新顺序改变数值结果。
+
+```python
+old_x, old_y = x, y
+radius = math.hypot(old_x, old_y)
+alpha = 1.0 - max(radius, 1.0e-6)
+phase_sigma = 0.018 * noise
+x += (alpha * old_x - omega * old_y) * DT - old_y * phase_sigma * SQRT_DT * n_phase
+y += (alpha * old_y + omega * old_x) * DT + old_x * phase_sigma * SQRT_DT * n_phase
+theta = math.atan2(y, x)
+```
+
+写完后先固定类别、心率和种子测试重复性，再分别改变类别、心率和噪声，保存下列五组图。这里的 Python 文件用于数学验证；后续需要把状态和迭代公式实现为 C 函数。
+
 
 | 步骤 | 操作 | 原因与检查结果 |
 |---|---|---|
@@ -226,7 +265,7 @@ python_generator/ito_reference.py
 
 ### 3.1 数据与划分
 
-训练脚本副本位于 `training/train_ai_ito_generator.py`，输入为 `Samples/fold9_raw_128.npz`。脚本只使用恰好具有一个目标类别的记录，并按记录划分训练集和验证集，同一记录提取出的心拍不会跨越两个集合。
+在 `training` 下新建 `train_ai_ito_generator.py`，先编写读取 NPZ、标签筛选和按记录划分的函数。输入为 `Samples/fold9_raw_128.npz`。脚本只使用恰好具有一个目标类别的记录，并按记录划分训练集和验证集，同一记录提取出的心拍不会跨越两个集合。
 
 实际划分结果如下：
 
@@ -239,7 +278,35 @@ python_generator/ito_reference.py
 
 训练记录的 NORM、MI、STTC、CD、HYP 数量依次为 45、14、14、5、6；验证记录依次为 11、4、3、1、1。训练前用 0.5 Hz 四阶高通滤波准备基线稳定的真实心拍目标。该滤波只用于训练目标提取，部署的解码器输出端没有同类滤波。
 
-### 3.2 模型结构与损失
+### 3.2 在训练文件中实现网络与损失
+
+文件内依次定义 `Encoder`、`Decoder` 和 `CVAE`，用 PyTorch 的 `nn.Linear` 表示全连接层。下面是实际解码器定义。类别 one-hot 的五个数和八个潜变量组成 13 维输入；输出恢复成十二导联、每导联 32 个相位点。
+
+```python
+class Decoder(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.network = nn.Sequential(nn.Linear(LATENT + 5, 32), nn.ReLU(),
+                                     nn.Linear(32, 64), nn.ReLU(),
+                                     nn.Linear(64, 12 * PHASE_BINS))
+
+    def forward(self, decoder_input):
+        return self.network(decoder_input).reshape(-1, 12, PHASE_BINS)
+```
+
+损失函数中的实际加权代码如下：
+
+```python
+waveform = torch.mean((prediction - target) ** 2)
+derivative = torch.mean(((prediction[:, :, 1:] - prediction[:, :, :-1])
+                         - (target[:, :, 1:] - target[:, :, :-1])) ** 2)
+endpoint = torch.mean(prediction[:, :, (0, -1)] ** 2)
+kl = -0.5 * torch.mean(1 + logvar - mu.square() - logvar.exp())
+total = waveform + 0.30 * derivative + 0.08 * endpoint + beta * kl
+```
+
+随后编写 `losses()` 和 `main()`：计算重建、差分、端点及 KL 损失，在训练批次中反向传播并更新参数，每轮运行验证，保存检查点，调用 `export_and_check()` 导出并核对 ONNX。文件写完后才执行第 3.3 节命令，训练产物由这次执行生成。
+
 
 训练脚本中的数据处理和训练依次执行以下步骤。
 
@@ -271,7 +338,18 @@ $$
 
 ### 3.3 模型训练
 
-原模型先复制到 `training/original_model`，本轮结果保存到 `training/retrained`，没有覆盖原模型。实际命令为：
+训练循环使用 batch size 64、AdamW 优化器、学习率 `1.5e-3` 和权重衰减 `1e-4`，按类别数量的倒数进行加权抽样。每轮验证后保留最低验证误差对应的参数。训练更新的核心代码为：
+
+```python
+prediction, mu, logvar = model(beat, condition)
+loss, waveform, derivative, kl = losses(prediction, beat, mu, logvar, beta)
+optimizer.zero_grad()
+loss.backward()
+torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
+optimizer.step()
+```
+
+训练文件底部添加 `if __name__ == "__main__": main()` 作为执行入口。第一次训练会产生模型文件；重复实验时再将已有模型保留到 `training/original_model`，本轮输出到 `training/retrained`。实际命令为：
 
 ```powershell
 & '.\.venv\Scripts\python.exe' 'NPU_AI_Reproduce\training\train_ai_ito_generator.py'
@@ -287,7 +365,19 @@ $$
 
 **图 11　验证集平均心拍与解码器生成模板**
 
-### 3.4 ONNX 导出与原模型比较
+### 3.4 编写导出入口并核对输出文件
+
+在同一训练脚本中实现 `export_and_check()`，只导出 `model.decoder`，用同一输入分别运行 PyTorch 与 ONNX Runtime，计算输出差。训练结束后应得到以下文件。
+
+| 文件 | 产生它的代码或操作 | 后续用途 |
+|---|---|---|
+| `ai_ito_cvae.pt` | `torch.save()` 保存网络参数及类别、相位点数和幅值比例 | 继续训练或提取板端解码权重 |
+| `ai_ito_beat_decoder.onnx` | `export_and_check()` | 软件推理及 ST Edge AI 分析 |
+| `beat_dataset_split.npz` | 保存心拍、类别及所属记录索引 | 核查数据划分与训练目标 |
+| `training_report.json` | 写出训练配置、每轮指标和导出误差 | 绘制训练曲线和记录数值结果 |
+
+板端 C 解码器还需要把检查点转成固定排列的 Float32 RAW，具体编写方法见第 9.1 节。应先导出并核对 RAW 布局，再完成 C 权重读取测试；最后在打包阶段将同一份权重映射到 Flash。
+
 
 解码器导出为 opset 17 的 ONNX。PyTorch 与 ONNX Runtime 的最大绝对输出差为 $5.960464477539063\times10^{-8}$。本轮 ONNX 与保留的原始 ONNX 哈希相同：
 
@@ -297,7 +387,10 @@ $$
 
 相同哈希表明固定数据、随机种子、代码和当前软件环境重复产生了同一模型文件。本结果只验证训练过程可重复，不构成临床生成真实性结论。训练数据来自 128 条开发子集，CD 和 HYP 的验证记录各只有 1 条。
 
-## 4. AI 与伊藤模型融合
+## 4. 编写 AI 与伊藤模型融合逻辑
+
+在数学发生器可运行、解码器已能输出模板后，增加模板挂接和相位插值。先在发生器状态中增加模板指针与混合比例，再在采样函数中根据当前相位取模板值。建立 `fusion` 目录并编写 `evaluate_hybrid.py`，组织“解码模板 → C 发生器 → 原分类预处理 → 冻结分类器”的测试。分类器的预测只用于评价生成目标的一致性，不能直接用目标类别代替预测结果。
+
 
 ![AI与伊藤模型融合原理](figures/12_ai_ito_fusion.png)
 
@@ -432,9 +525,50 @@ Neural-ART 分析接受该模型，但 8 个执行 epoch 全部是 Float32 软�
 & '.\.venv\Scripts\python.exe' 'NPU_AI_Reproduce\config_compare\compare_configs.py'
 ```
 
-## 7. 嵌入式程序实现
+## 7. 编写 C 模块并接入原分类工程
 
-核心源码副本位于 `c_implementation`：
+### 7.1 在应用目录创建源码和头文件
+
+用 VS Code 打开板端应用工程，在实际磁盘目录 `Appli/Core/Src` 新建 C 文件，在 `Appli/Core/Inc` 新建同名头文件。CubeIDE 工程树中的 `Application/User/Core` 是链接资源显示位置，不能把它误认为另一份独立源码。按下面顺序实现各模块。
+
+| 顺序 | 新建或修改的文件 | 要写入的代码 | 本步测试 |
+|---|---|---|---|
+| 1 | 新建 `ecg_generator.h` | 定义状态结构体、12 导联、500 Hz 常量及 init/step 接口 | 头文件能被 C 编译器包含，接口与实现一致 |
+| 2 | 新建 `ecg_generator_presets.h` | 写入五类幅值、宽度、相位和胸导联系数表 | 类别索引与 NORM、MI、STTC、CD、HYP 顺序一致 |
+| 3 | 新建 `ecg_generator.c` | 随机数、初始化、单步积分、导联映射、模板循环插值 | 与 Python 同参数比较输出，第 7.3 节给出数值结果 |
+| 4 | 新建 `ai_ito_decoder.h/.c` | 固定权重布局、类别编码、潜变量、三层 Float32 前向计算 | RAW 权重前向与 ONNX 输出一致性检查 |
+| 5 | 修改 `ecg250_protocol.c` | 在原协议上增加发生、停止、波形读取和分类请求处理 | 帧长度、CRC、超时及连续流测试 |
+| 6 | 修改 `app.c` | 调用发生器、维护缓存，把当前数据交给原分类入口 | 生成缓存和样本输入分别测试，防止分错数据 |
+| 7 | 新建 `ecg_lcd_ui.h/.c` | 中文状态、波形、进度与分类结果绘制 | 保留 LCD 底层设置，在实物上检查显示 |
+
+头文件中公开的核心接口如下，函数体写在 `ecg_generator.c` 中。
+
+```c
+int ecg_generator_init(ecg_generator *generator, uint8_t label_mask,
+                       unsigned heart_rate_bpm, unsigned noise_permille,
+                       uint32_t seed);
+void ecg_generator_step(ecg_generator *generator,
+                        int16_t leads[ECG_GENERATOR_LEADS]);
+int ecg_generator_set_ai_template(ecg_generator *generator,
+                                  const float template_12x32[12u * 32u],
+                                  float mix);
+```
+
+`init` 只在开始一段生成时初始化状态；后续每次 `step` 延续 x、y、z、增益和随机数状态。若在每个采样点重新初始化，波形就无法连续。输出为整数微伏，进入原分类输入流程前要按接口约定转换为 mV，不能把微伏直接当成 mV。
+
+解码器 C 文件按 PyTorch 权重的行顺序实现矩阵乘法和 ReLU。它是手写前向计算，不是由 Python 训练命令自动生成。第一层前向计算的实际代码为：
+
+```c
+for (i = 0; i < 32u; ++i) {
+    float sum = b1[i];
+    for (j = 0; j < 13u; ++j) sum += w1[i * 13u + j] * input[j];
+    hidden1[i] = sum > 0.0f ? sum : 0.0f;
+}
+```
+
+其余两层按 32→64 和 64→384 维度继续计算，最后一层不加 ReLU。分类模型仍保留原 NPU 执行路径。新增源码的阅读副本保存在 `c_implementation`，参与固件编译的是应用工程 `Appli/Core/Src` 中的文件。
+
+
 
 ![CubeIDE工程源码树](figures/21_cubeide_source_tree.png)
 
@@ -449,16 +583,37 @@ RAW 权重前向与 ONNX Runtime 的既有独立检查已经通过，见 `logs/0
 
 随后执行原工程的全部主机回归测试，设置 `PYTHONDONTWRITEBYTECODE=1` 以避免在原目录产生缓存。中文点阵、LCD 心率、连续流协议、CRC、分类决策和直接 SDE 输出等 16 项测试全部通过，耗时 1.582 s，详见 `logs/07_host_regression_tests.txt`。
 
-### 7.1 接入发生与分类接口
+### 7.2 修改 app.c 的发生与分类接口
+
+先在 `app.c` 增加发生器、解码器和 LCD UI 的头文件引用，保留原三模型实例和 `infer()`。为连续发生分配十二导联、每导联 5000 点的环形缓冲，并保存写指针、已生成点数和下一次更新时间。
+
+```c
+static float ai_beat_template[AI_ITO_DECODER_OUTPUTS];
+static float stream_ring[12u * 5000u];
+static ecg_generator stream_generator;
+static uint32_t stream_write, stream_count, stream_total, stream_next_ms;
+```
+
+接着编写四个应用函数：
+
+| 函数 | 实现内容 |
+|---|---|
+| `stream_start()` | 解码模板、初始化发生器、预热一次并清空环形缓冲计数 |
+| `stream_tick()` | 用 `HAL_GetTick()` 判断到期，每 2 ms 推进一步，保留随机状态 |
+| `stream_read()` | 读取选定导联的预览片段，返回起始序号和点数 |
+| `stream_snapshot()` | 满 5000 点后，按时间顺序复制最近 10 秒的全部十二导联数据 |
+
+当前 `stream_tick()` 单次最多补算 8 步，随后让出主循环供串口处理；LCD 按批次刷新。无需修改 SysTick 的底层配置。快照采用独立分类输入缓冲，避免分类时继续变化的环形缓冲覆盖输入。
+
 
 | 步骤 | 源码位置 | 操作与作用 |
 |---|---|---|
-| 7.1.1 解码模板 | `ai_ito_decoder.c` | 读取发生权重，核对 CRC，执行三层全连接计算。 |
-| 7.1.2 初始化发生器 | `app.c`、`ecg_generator.c` | 按类别、心率、噪声和种子建立发生状态，再挂接 AI 模板。 |
-| 7.1.3 连续采样 | `ecg_generator.c`、`app.c` | 连续更新随机状态，把十二导联采样写入滚动缓冲。 |
-| 7.1.4 选择分类数据 | `app.c`、`ecg250_protocol.c` | 以当前波形来源选择缓存，生成波形分类使用已生成的数据。 |
-| 7.1.5 执行推理 | `app.c` | 将分类输入交给原预处理与三模型推理流程。 |
-| 7.1.6 显示和返回 | LCD UI、`hardware_validation/uart.py` | 显示波形、分类状态和预测结果；生成状态下显示设定心率。 |
+| 7.2.1 解码模板 | `ai_ito_decoder.c` | 读取发生权重，核对 CRC，执行三层全连接计算。 |
+| 7.2.2 初始化发生器 | `app.c`、`ecg_generator.c` | 按类别、心率、噪声和种子建立发生状态，再挂接 AI 模板。 |
+| 7.2.3 连续采样 | `ecg_generator.c`、`app.c` | 连续更新随机状态，把十二导联采样写入滚动缓冲。 |
+| 7.2.4 选择分类数据 | `app.c`、`ecg250_protocol.c` | 以当前波形来源选择缓存，生成波形分类使用已生成的数据。 |
+| 7.2.5 执行推理 | `app.c` | 将分类输入交给原预处理与三模型推理流程。 |
+| 7.2.6 显示和返回 | LCD UI、`hardware_validation/uart.py` | 显示波形、分类状态和预测结果；生成状态下显示设定心率。 |
 
 `app.c` 中接入模板的关键语句为：
 
@@ -470,9 +625,35 @@ if(!ecg_generator_set_ai_template(&stream_generator,ai_beat_template,0.10f))retu
 
 这三步依次完成神经网络模板生成、随机动力学初始化和模板挂接。后续采样沿用同一发生器状态。
 
-### 7.2 比较 Python 和 C 输出
+随后同时修改 `ecg250_protocol.h` 和 `ecg250_protocol.c`。在头文件中增加命令编号和回调字段，在命令分发函数 `execute()` 中实现对应分支，最后在 `app_run()` 初始化协议结构体时绑定应用回调。
 
-`generator_host.c` 将固件发生器封装为主机动态库接口。已有 `generator_host.dll` 后，运行：
+| 命令 | 数值 | 应用处理 |
+|---|---:|---|
+| `ECG250_GENERATE` | 8 | 生成一段完整数据 |
+| `ECG250_READ_RAW` | 9 | 分块回传完整原始波形 |
+| `ECG250_DISPLAY` | 10 | 切换 LCD 导联 |
+| `ECG250_STREAM_START` | 11 | 开始连续发生 |
+| `ECG250_STREAM_STOP` | 12 | 停止连续发生 |
+| `ECG250_STREAM_READ` | 13 | 读取导联预览 |
+| `ECG250_STREAM_SNAPSHOT` | 14 | 固定最近 10 秒分类输入 |
+
+原协议的 E2BP 帧头、序号、长度和 CRC 规则继续使用，电脑端通信模块也要增加对应命令。只修改界面按钮而不修改协议两端，板子不会识别发生请求。
+
+快照分支将数据写入 `p->input`，设置接收长度、原始数据 CRC 和有效标志。之后沿用 `ECG250_RUN` 的预处理和推理入口：
+
+```c
+if (!ecg_preprocess_to_int8(p->input, p->quantized)) {
+    error(p, seq, "preprocessing_failed");
+    return;
+}
+```
+
+预处理成功后调用 `p->infer(p->quantized, ...)`。这里仍执行原 500→250 Hz 预处理与三个分类模型，新增发生器只是提供另一种输入来源。分类权重保持冻结，应用判定规则改为五个输出取最大值（argmax），不再按多个阈值输出叠加类别。
+
+
+### 7.3 编写主机桥接与数值测试
+
+`generator_host.c` 是为测试新写的桥接文件，用导出函数封装同一份 `ecg_generator.c`。它初始化发生状态、预热 1000 点、循环生成 5000 点，再把整数微伏转换为浮点 mV。使用 Windows 主机 C 编译器把桥接文件和发生器编译成 `generator_host.dll`，并通过头文件搜索路径引入应用 `Core/Inc`；不能把 ARM 板端 ELF 当成 Windows DLL。随后编写 `compare_python_c.py`，用 Python 调用动态库，与 Python 参考实现逐点比较。归档保留了桥接源码、动态库和比较脚本。运行比较命令：
 
 ```powershell
 & '.\.venv\Scripts\python.exe' 'NPU_AI_Reproduce\c_implementation\compare_python_c.py'
@@ -480,7 +661,55 @@ if(!ecg_generator_set_ai_template(&stream_generator,ai_beat_template,0.10f))retu
 
 脚本以相同参数比较 60,000 个值，输出最大绝对误差、平均绝对误差和 RMSE，并写入 `python_c_consistency.json`。上文所列结果来自此次保存的比较日志。
 
+### 7.4 编写电脑端面板与当前波形状态
+
+在 `hardware_validation` 下新建 `uart.py`。复用原 `ecg250_link.py` 中的连接和协议接口，以及 `ecg250_viewer.py` 中的日志等公共代码，再用 Tkinter 建立操作控件，用 Matplotlib 嵌入波形图。这两个依赖模块需要随原上位机工具一起配置到导入路径，不能只拿一个 `uart.py` 当成无依赖程序。
+
+面板代码要维护当前波形的数据、来源、目标类别和采样率。点击生成后，当前来源切换为生成缓存；点击显示目标心电后，切换为该条样本；导入文件后，切换为导入数据。点击分类时取当前缓存快照，不能重新读取样本下拉框。结果回传后，按这次请求携带的目标比较是否一致；没有真实标签的导入文件不应强行判断一致。
+
+连续生成时先积累完整的 10 秒十二导联数据，再固定分类窗口。电脑端先暂停共享串口的预览请求，等预览线程退出，再取快照并发起分类；不能让两个线程同时抢读同一个串口。板端发生器保持启动状态，推理返回后主循环继续执行。实际调用为：
+
+```python
+raw, sample_id = link.snapshot_stream(self.on_progress)
+result = link.predict(raw, None, sample_id, readback=True,
+                      progress=self.on_progress, reuse_generated=True)
+```
+
+`reuse_generated=True` 表示分类使用板端快照数据。结果绑定本次快照的来源、样本编号和目标类别；随后改变下拉框不能改写已经发出的分类请求。界面的“正在分类”只由分类请求触发，不能在普通生成过程中出现。CSV 导出使用同一个当前数据对象，包含时间列与十二导联。LCD 生成状态下显示设定心率，其他数据按检测结果显示心率。上位机和 LCD 的实测画面集中在第 10 节。
+
+### 7.5 把新写的文件加入 CubeIDE 构建
+
+保存文件后，在 CubeIDE 的 `Application/User/Core` 中使用 **New → File → Advanced → Link to file in the file system**，链接到实际 `Appli/Core/Src` 中的新文件，也可维护项目的 `.project` 链接资源。当前工程采用下列相对路径形式：
+
+```xml
+<link>
+  <name>Application/User/Core/ecg_generator.c</name>
+  <type>1</type>
+  <locationURI>PARENT-2-PROJECT_LOC/Appli/Core/Src/ecg_generator.c</locationURI>
+</link>
+```
+
+对解码器和 LCD UI 同样建立链接。头文件放入原 `Core/Inc` 后沿用该目录的 include 配置，检查 Release 下未将新文件排除构建。不要新增第二份 `app.c` 或重复链接同一个源文件。图 21 可核对工程树，随后必须在第 8 节的对象列表和 MAP 中确认新增代码确实进入固件。
+
 ## 8. 工程编译
+
+### 8.1 导入应用工程
+
+1. 启动 STM32CubeIDE，选择工作空间。
+2. 进入 **File → Import → General → Existing Projects into Workspace**。
+3. 在 **Select root directory** 选择 `<应用工程>/STM32CubeIDE/Appli`，勾选 `998_ECG250_BoardPP_Appli`，点击 **Finish**。
+4. 按 **F5** 刷新，核对应用 C 文件和头文件能在工程树中打开；公共软件包路径按工程的链接资源解析。
+
+### 8.2 选择 Release 并构建
+
+1. 右键应用工程，在 **Build Configurations → Set Active** 中选择 **Release**。
+2. 在工程属性的链接器设置中确认使用已有 `ROMxspi2_RAMxspi1` 链接脚本。
+3. 在 **Project → Clean** 中选中应用工程，再执行 **Build Project**。
+4. 查看 Console 的错误数和警告数，打开 Release 中的 MAP 与 `objects.list`，核对四个应用模块已链接。
+5. 保存应用 ELF、BIN、MAP 和 HEX 到 `firmware/build_outputs`。本次结果见本节编译日志和截图。
+
+
+### 8.3 检查编译结果与新增对象文件
 
 ![复现证据汇总](figures/16_reproduction_evidence.png)
 
@@ -501,36 +730,12 @@ Build Finished. 0 errors, 0 warnings.
 
 完整日志为 `logs/08_cubeide_release_build.txt`，产物复制到 `firmware/build_outputs`，包括 ELF（818,040 B）、BIN（483,712 B）、MAP 和应用 HEX。MAP 与 `objects.list` 中可检出 `ecg_generator.o`、`ai_ito_decoder.o`、`ecg250_protocol.o` 和 `app.o`，可确认这些源码参与了本次链接。
 
-### 8.1 导入应用工程
+## 9. 编写权重导出脚本并生成固件
 
-1. 启动 STM32CubeIDE，选择工作空间。
-2. 进入 **File → Import → General → Existing Projects into Workspace**。
-3. 在 **Select root directory** 选择 `<应用工程>/STM32CubeIDE/Appli`，勾选 `998_ECG250_BoardPP_Appli`，点击 **Finish**。
-4. 按 **F5** 刷新，核对应用 C 文件和头文件能在工程树中打开；公共软件包路径按工程的链接资源解析。
+在 `firmware` 下编写 `export_firmware_weights.py`，依次读取解码器三层的权重和偏置，转换为小端 Float32，写出 RAW、地址映射 HEX 和布局 JSON。对应 C 文件按同样的偏移取数。重新训练后如果字节内容变化，需要同步 CRC 常量并重新编译应用。
 
-### 8.2 选择 Release 并构建
+再编写 `package_reproduce.py`：解析 FSBL、应用、分类权重和发生权重的 Intel HEX 地址，检查区域重叠、应用边界和发生权重 CRC，通过后写出合并 HEX。原分类工程提供 FSBL 与分类权重；新增发生权重来自第 3 节训练结果，新增应用固件来自第 8 节 C 编译。HEX 是这些步骤的产物，不是手工编写的业务代码。
 
-1. 右键应用工程，在 **Build Configurations → Set Active** 中选择 **Release**。
-2. 在工程属性的链接器设置中确认使用已有 `ROMxspi2_RAMxspi1` 链接脚本。
-3. 在 **Project → Clean** 中选中应用工程，再执行 **Build Project**。
-4. 查看 Console 的错误数和警告数，打开 Release 中的 MAP 与 `objects.list`，核对四个应用模块已链接。
-5. 保存应用 ELF、BIN、MAP 和 HEX 到 `firmware/build_outputs`。本次结果见本节编译日志和截图。
-
-## 9. 权重导出与固件打包
-
-![外部Flash地址映射](figures/14_flash_memory_map.png)
-
-**图 24　FSBL、AI 发生权重、应用和三段分类权重的地址分配**
-
-`firmware/export_firmware_weights.py` 从本轮 CVAE 检查点按固定顺序导出六组 Float32 参数。实际结果为 110,080 B，SHA256 为 `611feec1a29b75c97ed6afc3587e9c90f5f28d09f86a892abb989d463345e9ea`，CRC32 为 `0xA9333D41`，与固件常量一致。没有关闭或绕过完整性检查。
-
-`firmware/package_reproduce.py` 使用本轮应用 HEX、本轮发生权重、已验证的 FSBL 和冻结分类权重生成 `firmware/complete_hex`。地址检查得到 0 个重叠，应用尾地址 `0x70176580` 低于分类权重起点 `0x70180000`。合并 HEX 的 SHA256 为：
-
-```text
-0e2fc052c58bb91a526fce60f80116442cd7fade0ab4ce6dd11e433bcd7b8407
-```
-
-全部分段地址和各文件哈希见 `firmware/complete_hex/package_audit.json`，命令日志为 `logs/09_export_weights.txt` 和 `logs/09_package_hex.txt`。
 
 ### 9.1 导出发生权重
 
@@ -559,7 +764,54 @@ Copy-Item 'NPU_AI_Reproduce\training\retrained\ai_ito_cvae.pt' 'NPU_AI_Reproduce
 | `04_AI_Ito_generator_weights.hex` | CVAE 解码器 Float32 权重 |
 | `00_N647_ECG_AI_ITO_CONTINUOUS_ALL.hex` | 上述四部分的合并烧录文件 |
 
+
+### 9.3 核对地址、CRC 和合并结果
+
+![外部Flash地址映射](figures/14_flash_memory_map.png)
+
+**图 24　FSBL、AI 发生权重、应用和三段分类权重的地址分配**
+
+`firmware/export_firmware_weights.py` 从本轮 CVAE 检查点按固定顺序导出六组 Float32 参数。实际结果为 110,080 B，SHA256 为 `611feec1a29b75c97ed6afc3587e9c90f5f28d09f86a892abb989d463345e9ea`，CRC32 为 `0xA9333D41`，与固件常量一致。没有关闭或绕过完整性检查。
+
+`firmware/package_reproduce.py` 使用本轮应用 HEX、本轮发生权重、已验证的 FSBL 和冻结分类权重生成 `firmware/complete_hex`。地址检查得到 0 个重叠，应用尾地址 `0x70176580` 低于分类权重起点 `0x70180000`。合并 HEX 的 SHA256 为：
+
+```text
+0e2fc052c58bb91a526fce60f80116442cd7fade0ab4ce6dd11e433bcd7b8407
+```
+
+全部分段地址和各文件哈希见 `firmware/complete_hex/package_audit.json`，命令日志为 `logs/09_export_weights.txt` 和 `logs/09_package_hex.txt`。
+
 ## 10. 烧录与运行结果
+
+### 10.1 烧录操作
+
+1. 准备本节的合并 HEX 与 `MX25UM25645G_ATK-CNN647B_ExtMemLoader.stldr`。
+2. 连接开发板和 ST-LINK，在 CubeProgrammer 连接目标芯片，核对 STM32N647 与 Device ID。
+3. 在 **External loaders** 选中本项目 MX25 外部加载器。
+4. 在 **Erasing & Programming** 浏览选择合并 HEX，勾选 **Verify programming**。
+5. 执行下载，待日志显示下载和校验成功后断开连接，按板卡启动配置重新上电。
+
+### 10.2 打开串口面板
+
+```powershell
+& '.\.venv\Scripts\python.exe' -B -X utf8 'NPU_AI_Reproduce\hardware_validation\uart.py'
+```
+
+也可双击 `hardware_validation/启动串口.cmd`。选择板载 CH340 对应端口并连接，等待固件握手完成。通信参数由程序设置为 921600、8N1。
+
+### 10.3 生成、分类与保存
+
+| 步骤 | 操作 | 核对内容 |
+|---|---|---|
+| 10.3.1 生成波形 | 选择类别、心率、噪声和随机种子，开始生成。 | 电脑与 LCD 显示对应波形；生成心率显示设定值。 |
+| 10.3.2 分类生成波形 | 缓存满 10 秒后，暂停串口预览读取，固定最近 10 秒快照并分类。 | 分类对象为生成缓存，显示目标类别、预测类别及是否一致。 |
+| 10.3.3 显示样本 | 选择内置心电记录并显示，再分类当前波形。 | 当前数据源切换为所选记录，目标由样本标签确定。 |
+| 10.3.4 保存 CSV | 使用面板的保存功能导出当前波形。 | 文件含时间列和十二导联，500 Hz 对应 0.002 s 时间间隔。 |
+
+本次板端结果和软件画面见本节截图。重复实验时，使用同一组参数和同一个缓存窗口比较生成目标与分类结果。
+
+
+### 10.4 上板测试结果
 
 ![复现技术路线](figures/17_reproduction_workflow.png)
 
@@ -593,7 +845,7 @@ Copy-Item 'NPU_AI_Reproduce\training\retrained\ai_ito_cvae.pt' 'NPU_AI_Reproduce
 
 **图 31　LCD 上完成 STTC 分类后的结果与进度显示**
 
-电脑端通过 CH340 串口连接，能显示板端发生的 10 秒波形。STTC 发生结果完成后，对同一缓存执行分类，界面显示“目标 STTC、预测 STTC、一致”。NORM 类别也完成了波形显示。
+电脑端通过 CH340 串口连接，能显示板端发生波形，并以完整的 10 秒缓存作为分类输入。取得 STTC 发生缓存后，对同一缓存执行分类，界面显示“目标 STTC、预测 STTC、一致”。NORM 类别也完成了波形显示。
 
 ![电脑端STTC发生](figures/35_pc_sttc_generation.png)
 
@@ -613,34 +865,22 @@ Copy-Item 'NPU_AI_Reproduce\training\retrained\ai_ito_cvae.pt' 'NPU_AI_Reproduce
 
 **图 35　导出 CSV 的时间列和十二导联数据**
 
-### 10.1 烧录操作
+## 11. 各开发阶段的测试与配图
 
-1. 准备本节的合并 HEX 与 `MX25UM25645G_ATK-CNN647B_ExtMemLoader.stldr`。
-2. 连接开发板和 ST-LINK，在 CubeProgrammer 连接目标芯片，核对 STM32N647 与 Device ID。
-3. 在 **External loaders** 选中本项目 MX25 外部加载器。
-4. 在 **Erasing & Programming** 浏览选择合并 HEX，勾选 **Verify programming**。
-5. 执行下载，待日志显示下载和校验成功后断开连接，按板卡启动配置重新上电。
-
-### 10.2 打开串口面板
-
-```powershell
-& '.\.venv\Scripts\python.exe' -B -X utf8 'NPU_AI_Reproduce\hardware_validation\uart.py'
-```
-
-也可双击 `hardware_validation/启动串口.cmd`。选择板载 CH340 对应端口并连接，等待固件握手完成。通信参数由程序设置为 921600、8N1。
-
-### 10.3 生成、分类与保存
-
-| 步骤 | 操作 | 核对内容 |
+| 开发阶段 | 测试对象与检查方法 | 已有配图或记录 |
 |---|---|---|
-| 10.3.1 生成波形 | 选择类别、心率、噪声和随机种子，开始生成。 | 电脑与 LCD 显示对应波形；生成心率显示设定值。 |
-| 10.3.2 分类生成波形 | 缓存满 10 秒后，停止生成并对当前波形分类。 | 分类对象为生成缓存，显示目标类别、预测类别及是否一致。 |
-| 10.3.3 显示样本 | 选择内置心电记录并显示，再分类当前波形。 | 当前数据源切换为所选记录，目标由样本标签确定。 |
-| 10.3.4 保存 CSV | 使用面板的保存功能导出当前波形。 | 文件含时间列和十二导联，500 Hz 对应 0.002 s 时间间隔。 |
+| 数学发生器 | 五类差异、十二导联、相位、心率和噪声变化 | 图 4～8；`logs/02_python_generator.txt` |
+| CVAE 训练 | 训练/验证划分、损失曲线、心拍模板、ONNX 输出比较 | 图 9～11；`logs/03_cvae_training.txt` |
+| AI 与伊藤融合 | 单次幅值缩放，独立参数组合下的目标与预测一致性 | 图 12～13；`fusion/hybrid_validation_corrected.json` |
+| 解码器部署方案 | CPU 资源和 NPU 软件/硬件 epoch | 图 14～16；`stedgeai/CPU` 与 `stedgeai/NPU` 报告 |
+| 工程接入 | 继承配置、新增源码链接和内存布局 | 图 17～21；`config_compare/config_comparison.json` |
+| C 数值实现 | 相同随机种子下 Python/C 逐点比较、解码器比较、16 项回归 | `logs/04_ai_decoder_parity.txt`、`logs/07_python_c_consistency.txt`、`logs/07_host_regression_tests.txt` |
+| 编译与打包 | Release 编译、对象列表、地址边界、CRC 和 HEX 合并 | 图 22～24；第 8、9 节日志 |
+| 整合运行 | 烧录校验、LCD 波形、当前生成数据分类及 CSV 导出 | 图 26～35 |
 
-本次板端结果和软件画面见本节截图。重复实验时，使用同一组参数和同一个缓存窗口比较生成目标与分类结果。
+图中的模型结构、模块关系和资源汇总是解释用图；软件窗口与开发板照片用于呈现实际操作和运行结果。源代码与日志可以直接核对实现和测试。新增文件编辑、链接资源设置以及主机测试终端画面可另行补充当前工程的操作截图，并标注为补充操作记录。
 
-## 11. 实验总结
+## 12. 实验总结
 
 系统完成了 Python 波形仿真、CVAE 训练与导出、C 语言发生器和分类器整合、Release 编译及固件打包。开发板运行结果包括 LCD 中文界面、心电波形显示、串口传输、当前波形分类和 CSV 导出。
 
