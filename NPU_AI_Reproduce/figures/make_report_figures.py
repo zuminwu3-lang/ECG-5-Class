@@ -1,5 +1,6 @@
 from pathlib import Path
 import json
+import sys
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Rectangle
 
@@ -20,6 +21,37 @@ def canvas(title, size=(12,6)):
     ax.text(.5,.95,title,ha="center",va="center",fontsize=17,fontweight="bold",color=DARK)
     return fig,ax
 def save(fig,name): fig.tight_layout(); fig.savefig(OUT/name,dpi=200,bbox_inches="tight",facecolor="white"); plt.close(fig)
+
+def make_fusion_figure():
+    # Mathtext renders subscripts and accents without unsupported Unicode glyphs.
+    with plt.rc_context({"mathtext.fontset": "stix", "svg.fonttype": "path"}):
+        fig, ax = canvas("AI 形态模板与伊藤相位融合", (16, 7))
+        box(ax, .035, .59, .19, .19,
+            "伊藤随机振子\n" + r"$\theta(t),\;\mathrm{HR},\;\Delta W$", fs=16)
+        box(ax, .035, .22, .19, .19,
+            "CVAE 心拍模板\n" + r"$T_{l,k},\quad k=0,\ldots,31$", GREEN, 16)
+        box(ax, .355, .37, .22, .25,
+            "按连续相位循环线性插值\n\n" + r"$\widetilde{T}_{l}(\theta(t))$", fs=17)
+        box(ax, .695, .37, .27, .25,
+            r"$e_l(t)=0.90\,e_l^{\mathrm{Ito}}(t)$" + "\n\n"
+            + r"$+\;0.10\times3.0\times G(t)\,\widetilde{T}_{l}(\theta(t))$",
+            ORANGE, 17)
+        arrow(ax, (.245, .685), (.335, .55))
+        arrow(ax, (.245, .315), (.335, .44))
+        arrow(ax, (.595, .495), (.675, .495))
+        ax.text(.5, .13, r"$B(t)=0$" + "：基线在发生方程内部锁定，不使用生成后高通滤波",
+                ha="center", va="center", fontsize=15, color=DARK)
+        fig.tight_layout(pad=1.0)
+        fig.savefig(OUT / "12_ai_ito_fusion.png", dpi=400,
+                    bbox_inches="tight", facecolor="white")
+        fig.savefig(OUT / "12_ai_ito_fusion.svg",
+                    bbox_inches="tight", facecolor="white")
+        plt.close(fig)
+
+if "--fusion-only" in sys.argv:
+    make_fusion_figure()
+    print("Generated fusion PNG (400 dpi) and SVG.")
+    raise SystemExit(0)
 
 # 10 系统结构
 fig,ax=canvas("STM32N647 心电发生与分类系统结构")
@@ -44,14 +76,7 @@ ax.text(.63,.12,"板端只部署解码器：27,520 参数，110,080 B Float32 �
 save(fig,"11_cvae_architecture.png")
 
 # 12 融合
-fig,ax=canvas("AI 形态模板与伊藤相位融合")
-box(ax,.04,.58,.18,.17,"伊藤振子\nθ(t), 心率, ΔW")
-box(ax,.04,.23,.18,.17,"CVAE 模板\nT[l, 0…31]",GREEN)
-box(ax,.35,.41,.20,.19,"按 θ(t) 循环线性插值\nT̃ₗ(θ)")
-box(ax,.67,.41,.25,.19,"eₗ(t)=0.90 eIto(t)\n+0.10×3.0×G(t)T̃ₗ(θ)",ORANGE)
-arrow(ax,(.22,.665),(.35,.52)); arrow(ax,(.22,.315),(.35,.48)); arrow(ax,(.55,.505),(.67,.505))
-ax.text(.5,.17,"基线 B(t)=0 锁定在发生方程内部，不使用生成后高通滤波",ha="center",fontsize=11,color=DARK)
-save(fig,"12_ai_ito_fusion.png")
+make_fusion_figure()
 
 # 13 Edge AI
 fig,ax=plt.subplots(figsize=(9,5))
