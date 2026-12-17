@@ -1,0 +1,228 @@
+{
+  "metric": "continuous-window agreement; not clinical accuracy",
+  "settings": {
+    "bpm": 75,
+    "noise": 120,
+    "seed": 1234,
+    "mix": 0.1
+  },
+  "windows_s": [
+    0,
+    10,
+    50
+  ],
+  "count": 15,
+  "matches": 15,
+  "rows": [
+    {
+      "category": "NORM",
+      "window_start_s": 0.0,
+      "prediction": "NORM",
+      "match": true,
+      "probabilities": [
+        0.7658839225769043,
+        0.5159040689468384,
+        0.026834934949874878,
+        0.3847348690032959,
+        0.24788212776184082
+      ],
+      "target_margin": 0.24997985363006592
+    },
+    {
+      "category": "NORM",
+      "window_start_s": 10.0,
+      "prediction": "NORM",
+      "match": true,
+      "probabilities": [
+        0.752108097076416,
+        0.5453565120697021,
+        0.02387060783803463,
+        0.3933018445968628,
+        0.23762387037277222
+      ],
+      "target_margin": 0.20675158500671387
+    },
+    {
+      "category": "NORM",
+      "window_start_s": 50.0,
+      "prediction": "NORM",
+      "match": true,
+      "probabilities": [
+        0.7682201266288757,
+        0.5234898328781128,
+        0.024147111922502518,
+        0.39194780588150024,
+        0.24375677108764648
+      ],
+      "target_margin": 0.24473029375076294
+    },
+    {
+      "category": "MI",
+      "window_start_s": 0.0,
+      "prediction": "MI",
+      "match": true,
+      "probabilities": [
+        0.1862296611070633,
+        0.9495375156402588,
+        0.07311209291219711,
+        0.05525441840291023,
+        0.06378771364688873
+      ],
+      "target_margin": 0.7633078694343567
+    },
+    {
+      "category": "MI",
+      "window_start_s": 10.0,
+      "prediction": "MI",
+      "match": true,
+      "probabilities": [
+        0.1400662660598755,
+        0.9636211395263672,
+        0.07477536797523499,
+        0.057775210589170456,
+        0.06751091033220291
+      ],
+      "target_margin": 0.8235548734664917
+    },
+    {
+      "category": "MI",
+      "window_start_s": 50.0,
+      "prediction": "MI",
+      "match": true,
+      "probabilities": [
+        0.1496099978685379,
+        0.9627511501312256,
+        0.06764787435531616,
+        0.057775210589170456,
+        0.06751091033220291
+      ],
+      "target_margin": 0.8131411671638489
+    },
+    {
+      "category": "STTC",
+      "window_start_s": 0.0,
+      "prediction": "STTC",
+      "match": true,
+      "probabilities": [
+        0.00737811578437686,
+        0.44460368156433105,
+        0.9890793561935425,
+        0.17064598202705383,
+        0.5783259868621826
+      ],
+      "target_margin": 0.41075336933135986
+    },
+    {
+      "category": "STTC",
+      "window_start_s": 10.0,
+      "prediction": "STTC",
+      "match": true,
+      "probabilities": [
+        0.007717625238001347,
+        0.4512477517127991,
+        0.9881684184074402,
+        0.17730140686035156,
+        0.5682981610298157
+      ],
+      "target_margin": 0.4198702573776245
+    },
+    {
+      "category": "STTC",
+      "window_start_s": 50.0,
+      "prediction": "STTC",
+      "match": true,
+      "probabilities": [
+        0.007855705916881561,
+        0.4664316773414612,
+        0.9873254299163818,
+        0.1830328106880188,
+        0.5497361421585083
+      ],
+      "target_margin": 0.43758928775787354
+    },
+    {
+      "category": "CD",
+      "window_start_s": 0.0,
+      "prediction": "CD",
+      "match": true,
+      "probabilities": [
+        0.05662781000137329,
+        0.43496644496917725,
+        0.11507334560155869,
+        0.968285858631134,
+        0.547014057636261
+      ],
+      "target_margin": 0.42127180099487305
+    },
+    {
+      "category": "CD",
+      "window_start_s": 10.0,
+      "prediction": "CD",
+      "match": true,
+      "probabilities": [
+        0.05976159870624542,
+        0.465168833732605,
+        0.13025161623954773,
+        0.9630535840988159,
+        0.5268686413764954
+      ],
+      "target_margin": 0.43618494272232056
+    },
+    {
+      "category": "CD",
+      "window_start_s": 50.0,
+      "prediction": "CD",
+      "match": true,
+      "probabilities": [
+        0.05976159870624542,
+        0.4737357497215271,
+        0.13025161623954773,
+        0.9619737863540649,
+        0.5268686413764954
+      ],
+      "target_margin": 0.4351051449775696
+    },
+    {
+      "category": "HYP",
+      "window_start_s": 0.0,
+      "prediction": "HYP",
+      "match": true,
+      "probabilities": [
+        0.036209989339113235,
+        0.3503354787826538,
+        0.45588406920433044,
+        0.6601834297180176,
+        0.9773590564727783
+      ],
+      "target_margin": 0.31717562675476074
+    },
+    {
+      "category": "HYP",
+      "window_start_s": 10.0,
+      "prediction": "HYP",
+      "match": true,
+      "probabilities": [
+        0.03019307181239128,
+        0.37225252389907837,
+        0.4860413670539856,
+        0.6390936374664307,
+        0.9800670146942139
+      ],
+      "target_margin": 0.3409733772277832
+    },
+    {
+      "category": "HYP",
+      "window_start_s": 50.0,
+      "prediction": "HYP",
+      "match": true,
+      "probabilities": [
+        0.0326392762362957,
+        0.37225252389907837,
+        0.5004259347915649,
+        0.6390936374664307,
+        0.9793674945831299
+      ],
+      "target_margin": 0.3402738571166992
+    }
+  ]
+}

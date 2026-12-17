@@ -1,0 +1,89 @@
+{
+  "extension": "E2BP_LCD_AI_ITO_V4",
+  "generator_profile": 8,
+  "generator_backend": "conditional VAE morphology + Ito SDE phase/timing",
+  "generator_ai_mix": 0.1,
+  "post_generation_filter": false,
+  "baseline": "B(t)=0 inside generator equation",
+  "classifier_weights_changed": false,
+  "continuous_generation": true,
+  "stream_rate_hz": 500,
+  "rolling_window_seconds": 10,
+  "display_history_seconds": 300,
+  "preview_chunk_max_samples": 500,
+  "generator_weights_address": "0x70010000",
+  "generator_weights_bytes": 110080,
+  "generator_weights_sha256": "611feec1a29b75c97ed6afc3587e9c90f5f28d09f86a892abb989d463345e9ea",
+  "generator_weights_crc32": "0xa9333d41",
+  "stedgeai_analysis_passed": true,
+  "stedgeai_note": "float decoder accepted; generated graph uses M55 software epochs, not NPU HW epochs",
+  "cubeide_build_passed": true,
+  "cubeide_errors": 0,
+  "cubeide_warnings": 0,
+  "physical_board_validated": false,
+  "offline_closed_loop_agreement": {
+    "matches": 45,
+    "count": 45,
+    "not_clinical_accuracy": true
+  },
+  "continuous_window_agreement": {
+    "matches": 15,
+    "count": 15,
+    "windows_s": [
+      0,
+      10,
+      50
+    ],
+    "not_clinical_accuracy": true
+  },
+  "training_limitations": "128-record development subset; no clinical generative claim",
+  "application_end_exclusive": "0x701764c0",
+  "gap_before_classifier_weights": 39744,
+  "flash_ranges": [
+    {
+      "start": "0x70000000",
+      "end_exclusive": "0x70007060",
+      "file": "01_FSBL_AI_MX25.hex"
+    },
+    {
+      "start": "0x70010000",
+      "end_exclusive": "0x7002ae00",
+      "file": "04_AI_Ito_generator_weights.hex"
+    },
+    {
+      "start": "0x70100400",
+      "end_exclusive": "0x701764c0",
+      "file": "02_N647_ECG_AI_ITO_CONTINUOUS_application.hex"
+    },
+    {
+      "start": "0x70180000",
+      "end_exclusive": "0x70646a41",
+      "file": "03_ECG250_NPU_weights.hex"
+    },
+    {
+      "start": "0x70650000",
+      "end_exclusive": "0x70b16a41",
+      "file": "03_ECG250_NPU_weights.hex"
+    },
+    {
+      "start": "0x70b20000",
+      "end_exclusive": "0x70fe6a41",
+      "file": "03_ECG250_NPU_weights.hex"
+    }
+  ],
+  "sha256": {
+    "00_N647_ECG_AI_ITO_CONTINUOUS_ALL.hex": "e768e7a0616daa966992380ff538022c3c3987c13c72c1ad0e0b50781a0dc70d",
+    "01_FSBL_AI_MX25.hex": "d3f77684ec78f8db776f1d84e5d9d1ec13a8951f2aa3c19e00b666eafa105392",
+    "02_N647_ECG_AI_ITO_CONTINUOUS_application.hex": "69559e4aada8bcde8ecd3ffae40a0b506ba969975e31f236552ecc1e96f5e768",
+    "03_ECG250_NPU_weights.hex": "f3a326fa3237039c5d761672d4da21a2f5e341b143b8b9b77ff56aeca33b2f5e",
+    "04_AI_Ito_generator_weights.hex": "3a380a63041dd4d17458b7bd7a7ed12f9560e1170c12f3678c7f050deb88ff0a",
+    "continuous_window_validation.json": "1158b03a0f8bc5df890d3f261f97b48fa161ea81797e7f0737fe76f5bc9598de",
+    "firmware_weight_layout.json": "73e285633d6b83693d2e2cecf89340b9dc661dc1b092efb269bea72d17607278",
+    "hybrid_validation.json": "401622d7ca9f79ff13bf96871f35cec2ed2e920930a7e04309ca13005628f6f0",
+    "MX25UM25645G_ATK-CNN647B_ExtMemLoader.stldr": "0bce846a1f25e4e967d572efb5a3f97f8a839817b53bf60d837aadfee740dcb5",
+    "N647_ECG_AI_ITO_CONTINUOUS.bin": "027572e991c315e6bd1787745bfa0ffb28a469014e2225b4ba56da0578ba6227",
+    "N647_ECG_AI_ITO_CONTINUOUS.elf": "9ed87ef5ff4a9e36e8a311b1900b41110bf61fddcfc1ffa3b7ba37ab81544459",
+    "N647_ECG_AI_ITO_CONTINUOUS.map": "80dd6d2e9f9b4a70e367789d74495609d973785eb290a0779b02a1237153e7f5",
+    "training_report.json": "534ea0555cec6aed42acd0c0dfa32f894fcbeb794e1f075a542874792ce5ab96"
+  }
+}

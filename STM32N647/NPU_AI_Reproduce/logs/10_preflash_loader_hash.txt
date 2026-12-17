@@ -1,0 +1,5 @@
+
+Algorithm : SHA256
+Hash      : 0BCE846A1F25E4E967D572EFB5A3F97F8A839817B53BF60D837AADFEE740DCB5
+Path      : C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_AI_Reproduce\firmware\complete_hex\MX25UM25645G_ATK-CNN647B_ExtMemLoader.stldr
+

@@ -1,0 +1,3 @@
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Middlewares/STM32_VISION_MODELS_PP/Src/sseg_pp_deeplabv3.c:101:9:sseg_deeplabv3_pp_argmax	13
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Middlewares/STM32_VISION_MODELS_PP/Src/sseg_pp_deeplabv3.c:232:9:sseg_deeplabv3_pp_reset	1
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Middlewares/STM32_VISION_MODELS_PP/Src/sseg_pp_deeplabv3.c:241:9:sseg_deeplabv3_pp_process	1

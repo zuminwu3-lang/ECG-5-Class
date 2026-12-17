@@ -20,6 +20,16 @@ ecg1/
 .DS_Store
 Thumbs.db
 
+# Rebuildable intermediates in the newly published runnable packages.
+STM32F407/generator/**/*.o
+STM32F407/generator/**/*.d
+STM32F407/generator/**/*.crf
+STM32F407/generator/**/*.dep
+STM32N647/NPU_AI/**/*.o
+STM32N647/NPU_AI/**/*.d
+STM32N647/NPU_AI/**/*.su
+STM32N647/NPU_AI/**/*.pdb
+
 # Raw ECG datasets live outside the published project
 data/*
 !data/README.md

@@ -1,0 +1,430 @@
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : 2026年12月16日 17:09:14
+   Source : C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\
+     Dest : C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_AI_Reproduce\cubeide_build\998_ECG250_BoardPP\
+
+    Files : *.*
+	    
+ Exc Dirs : Release
+	    Debug
+	    
+  Options : *.* /S /E /DCOPY:DA /COPY:DAT /R:1000000 /W:30 
+
+------------------------------------------------------------------------------
+
+	                   3	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\
+	    New File  		      68	.gitignore
+100%  
+	    New File  		   28509	.mxproject
+100%  
+	    New File  		   62702	992_AI_Image_Classification.ioc
+100%  
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\Appli\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\Appli\Core\
+	  New Dir         21	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\Appli\Core\Inc\
+	    New File  		     636	ai_ito_decoder.h
+100%  
+	    New File  		     930	app.h
+100%  
+	    New File  		    1262	app_camera.h
+100%  
+	    New File  		    7679	app_config.h
+100%  
+	    New File  		    1041	app_lcd.h
+100%  
+	    New File  		     886	ecg100_identity.h
+100%  
+	    New File  		    1447	ecg100_protocol.h
+100%  
+	    New File  		    1190	ecg250_identity.h
+100%  
+	    New File  		    2626	ecg250_protocol.h
+100%  
+	    New File  		      98	ecg250_tail.h
+100%  
+	    New File  		   27735	ecg250_tail_data.h
+100%  
+	    New File  		    1318	ecg_generator.h
+100%  
+	    New File  		    2346	ecg_generator_presets.h
+100%  
+	    New File  		     480	ecg_lcd_ui.h
+100%  
+	    New File  		     132	ecg_preprocess.h
+100%  
+	    New File  		    1225	ecg_preprocess_config.h
+100%  
+	    New File  		    2688	main.h
+100%  
+	    New File  		   24747	partition_stm32n647xx.h
+100%  
+	    New File  		   18653	stm32n6xx_hal_conf.h
+100%  
+	    New File  		    1991	stm32n6xx_it.h
+100%  
+	    New File  		    1300	stm32_lcd_ex.h
+100%  
+	  New Dir         16	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\Appli\Core\Src\
+	    New File  		    2090	ai_ito_decoder.c
+100%  
+	    New File  		    9413	app.c
+100%  
+	    New File  		    5411	app_camera.c
+100%  
+	    New File  		    3356	app_lcd.c
+100%  
+	    New File  		    5974	ecg100_protocol.c
+100%  
+	    New File  		   10703	ecg250_protocol.c
+100%  
+	    New File  		     810	ecg250_tail.c
+100%  
+	    New File  		    6632	ecg_generator.c
+100%  
+	    New File  		   13780	ecg_lcd_ui.c
+100%  
+	    New File  		     855	ecg_preprocess.c
+100%  
+	    New File  		   28625	main.c
+100%  
+	    New File  		    2559	secure_nsc.c
+100%  
+	    New File  		   21678	stm32n6xx_hal_msp.c
+100%  
+	    New File  		    6149	stm32n6xx_it.c
+100%  
+	    New File  		    1672	stm32_lcd_ex.c
+100%  
+	    New File  		   16873	system_stm32n6xx_s.c
+100%  
+	  New Dir          2	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\Appli\STM32_MW_CAMERA\
+	    New File  		     930	cmw_camera_conf.h
+100%  
+	    New File  		    2054	cmw_io.h
+100%  
+	  New Dir          2	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\Appli\STM32_MW_ISP\
+	    New File  		     895	isp_conf.h
+100%  
+	    New File  		    3626	isp_param_conf.h
+100%  
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\Appli\ThreadX\
+	  New Dir          2	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\Appli\ThreadX\App\
+	    New File  		   10773	tx_initialize_low_level.S
+100%  
+	    New File  		    1006	tx_user.h
+100%  
+	  New Dir          1	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\Binary\
+	    New File  		   1.2 m	appli.hex
+ 77%  
+100%  
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\Drivers\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\Drivers\BSP\
+	  New Dir          2	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\Drivers\BSP\BUS\
+	    New File  		    1880	bsp_bus.c
+100%  
+	    New File  		    1133	bsp_bus.h
+100%  
+	  New Dir          3	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\Drivers\BSP\LCD\
+	    New File  		   14214	bsp_lcd.c
+100%  
+	    New File  		    1698	bsp_lcd.h
+100%  
+	    New File  		    4052	lcd.h
+100%  
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\
+	  New Dir          2	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\BY25FQ128EL_W958D8NBYA5I\
+	    New File  		   32948	.mxproject
+100%  
+	    New File  		   61522	BY25FQ128EL_W958D8NBYA5I.ioc
+100%  
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\BY25FQ128EL_W958D8NBYA5I\FSBL\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\BY25FQ128EL_W958D8NBYA5I\FSBL\Core\
+	  New Dir          5	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\BY25FQ128EL_W958D8NBYA5I\FSBL\Core\Inc\
+	    New File  		    1728	extmem_manager.h
+100%  
+	    New File  		    2528	main.h
+100%  
+	    New File  		   18709	stm32n6xx_hal_conf.h
+100%  
+	    New File  		    1960	stm32n6xx_it.h
+100%  
+	    New File  		    3032	stm32_extmem_conf.h
+100%  
+	  New Dir          5	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\BY25FQ128EL_W958D8NBYA5I\FSBL\Core\Src\
+	    New File  		    2008	extmem_manager.c
+100%  
+	    New File  		   12316	main.c
+100%  
+	    New File  		    8161	stm32n6xx_hal_msp.c
+100%  
+	    New File  		    5711	stm32n6xx_it.c
+100%  
+	    New File  		   18028	system_stm32n6xx_fsbl.c
+100%  
+	  New Dir          1	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\BY25FQ128EL_W958D8NBYA5I\STM32CubeIDE\
+	    New File  		    1004	.project
+100%  
+	  New Dir          4	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\BY25FQ128EL_W958D8NBYA5I\STM32CubeIDE\FSBL\
+	    New File  		   32475	.cproject
+100%  
+	    New File  		    8537	.project
+100%  
+	    New File  		     538	postbuild.sh
+100%  
+	    New File  		    5825	STM32N647X0HXQ_AXISRAM2_fsbl.ld
+100%  
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\BY25FQ128EL_W958D8NBYA5I\STM32CubeIDE\FSBL\Application\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\BY25FQ128EL_W958D8NBYA5I\STM32CubeIDE\FSBL\Application\User\
+	  New Dir          2	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\BY25FQ128EL_W958D8NBYA5I\STM32CubeIDE\FSBL\Application\User\Core\
+	    New File  		    2847	syscalls.c
+100%  
+	    New File  		    2726	sysmem.c
+100%  
+	  New Dir          1	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\BY25FQ128EL_W958D8NBYA5I\STM32CubeIDE\FSBL\Application\User\Startup\
+	    New File  		   40303	startup_stm32n647x0hxq_fsbl.s
+100%  
+	  New Dir          2	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\DUAL_BY25FQ128EL_W958D8NBYA5I\
+	    New File  		   32948	.mxproject
+100%  
+	    New File  		   62749	DUAL_BY25FQ128EL_W958D8NBYA5I.ioc
+100%  
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\DUAL_BY25FQ128EL_W958D8NBYA5I\FSBL\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\DUAL_BY25FQ128EL_W958D8NBYA5I\FSBL\Core\
+	  New Dir          5	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\DUAL_BY25FQ128EL_W958D8NBYA5I\FSBL\Core\Inc\
+	    New File  		    1728	extmem_manager.h
+100%  
+	    New File  		    2528	main.h
+100%  
+	    New File  		   18709	stm32n6xx_hal_conf.h
+100%  
+	    New File  		    1960	stm32n6xx_it.h
+100%  
+	    New File  		    3032	stm32_extmem_conf.h
+100%  
+	  New Dir          5	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\DUAL_BY25FQ128EL_W958D8NBYA5I\FSBL\Core\Src\
+	    New File  		    2008	extmem_manager.c
+100%  
+	    New File  		   12314	main.c
+100%  
+	    New File  		    8677	stm32n6xx_hal_msp.c
+100%  
+	    New File  		    5711	stm32n6xx_it.c
+100%  
+	    New File  		   18028	system_stm32n6xx_fsbl.c
+100%  
+	  New Dir          1	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\DUAL_BY25FQ128EL_W958D8NBYA5I\STM32CubeIDE\
+	    New File  		    1019	.project
+100%  
+	  New Dir          4	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\DUAL_BY25FQ128EL_W958D8NBYA5I\STM32CubeIDE\FSBL\
+	    New File  		   32503	.cproject
+100%  
+	    New File  		    8542	.project
+100%  
+	    New File  		     543	postbuild.sh
+100%  
+	    New File  		    5825	STM32N647X0HXQ_AXISRAM2_fsbl.ld
+100%  
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\DUAL_BY25FQ128EL_W958D8NBYA5I\STM32CubeIDE\FSBL\Application\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\DUAL_BY25FQ128EL_W958D8NBYA5I\STM32CubeIDE\FSBL\Application\User\
+	  New Dir          2	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\DUAL_BY25FQ128EL_W958D8NBYA5I\STM32CubeIDE\FSBL\Application\User\Core\
+	    New File  		    2847	syscalls.c
+100%  
+	    New File  		    2726	sysmem.c
+100%  
+	  New Dir          1	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\DUAL_BY25FQ128EL_W958D8NBYA5I\STM32CubeIDE\FSBL\Application\User\Startup\
+	    New File  		   40303	startup_stm32n647x0hxq_fsbl.s
+100%  
+	  New Dir          2	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\MX25UM25645G_W958D8NBYA5I\
+	    New File  		   32948	.mxproject
+100%  
+	    New File  		   62706	MX25UM25645G_W958D8NBYA5I.ioc
+100%  
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\MX25UM25645G_W958D8NBYA5I\FSBL\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\MX25UM25645G_W958D8NBYA5I\FSBL\Core\
+	  New Dir          5	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\MX25UM25645G_W958D8NBYA5I\FSBL\Core\Inc\
+	    New File  		    1728	extmem_manager.h
+100%  
+	    New File  		    2528	main.h
+100%  
+	    New File  		   18709	stm32n6xx_hal_conf.h
+100%  
+	    New File  		    1960	stm32n6xx_it.h
+100%  
+	    New File  		    3032	stm32_extmem_conf.h
+100%  
+	  New Dir          5	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\MX25UM25645G_W958D8NBYA5I\FSBL\Core\Src\
+	    New File  		    2008	extmem_manager.c
+100%  
+	    New File  		   12316	main.c
+100%  
+	    New File  		    8677	stm32n6xx_hal_msp.c
+100%  
+	    New File  		    5711	stm32n6xx_it.c
+100%  
+	    New File  		   18028	system_stm32n6xx_fsbl.c
+100%  
+	  New Dir          1	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\MX25UM25645G_W958D8NBYA5I\STM32CubeIDE\
+	    New File  		    1007	.project
+100%  
+	  New Dir          4	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\MX25UM25645G_W958D8NBYA5I\STM32CubeIDE\FSBL\
+	    New File  		   32473	.cproject
+100%  
+	    New File  		    8538	.project
+100%  
+	    New File  		     539	postbuild.sh
+100%  
+	    New File  		    5825	STM32N647X0HXQ_AXISRAM2_fsbl.ld
+100%  
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\MX25UM25645G_W958D8NBYA5I\STM32CubeIDE\FSBL\Application\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\MX25UM25645G_W958D8NBYA5I\STM32CubeIDE\FSBL\Application\User\
+	  New Dir          2	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\MX25UM25645G_W958D8NBYA5I\STM32CubeIDE\FSBL\Application\User\Core\
+	    New File  		    2847	syscalls.c
+100%  
+	    New File  		    2726	sysmem.c
+100%  
+	  New Dir          1	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\FSBL\MX25UM25645G_W958D8NBYA5I\STM32CubeIDE\FSBL\Application\User\Startup\
+	    New File  		   40303	startup_stm32n647x0hxq_fsbl.s
+100%  
+	  New Dir         12	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\Model\
+	    New File  		   1.9 m	ecg250_s42.c
+ 50%  
+100%  
+	    New File  		    1791	ecg250_s42.h
+100%  
+	    New File  		   1.9 m	ecg250_s43.c
+ 50%  
+100%  
+	    New File  		    1791	ecg250_s43.h
+100%  
+	    New File  		   1.9 m	ecg250_s44.c
+ 51%  
+100%  
+	    New File  		    1791	ecg250_s44.h
+100%  
+	    New File  		   7.9 m	efficientnet_v2B1_240_fft_qdq_int8.onnx
+ 12.5%
+ 25.1%
+ 37.6%
+ 50.2%
+ 62.7%
+ 75.3%
+ 87.9%
+100%  
+	    New File  		     473	generate-n6-model.sh
+100%  
+	    New File  		  252445	network.c
+100%  
+	    New File  		    1752	network.h
+100%  
+	    New File  		   1.2 m	network_ecblobs.h
+ 79%  
+100%  
+	    New File  		     355	user_neuralart.json
+100%  
+	  New Dir          1	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\Model\my_mpools\
+	    New File  		    4059	stm32n6.mpool
+100%  
+	  New Dir          1	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\Secure_nsclib\
+	    New File  		    1790	secure_nsc.h
+100%  
+	  New Dir          1	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\
+	    New File  		    1020	.project
+100%  
+	  New Dir         12	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\
+	    New File  		   42574	.cproject
+100%  
+	    New File  		   21496	.project
+100%  
+	    New File  		     269	postbuild.sh
+100%  
+	    New File  		    5760	STM32N647X0HXQ_LRUN.ld
+100%  
+	    New File  		    5718	STM32N647X0HXQ_LRUN_RAMxspi1.ld
+100%  
+	    New File  		    5615	STM32N647X0HXQ_LRUN_RAMxspi2.ld
+100%  
+	    New File  		    5624	STM32N647X0HXQ_ROMxspi1.ld
+100%  
+	    New File  		    5744	STM32N647X0HXQ_ROMxspi1xspi2_RAMxspi3.ld
+100%  
+	    New File  		    5689	STM32N647X0HXQ_ROMxspi1_RAMxspi2.ld
+100%  
+	    New File  		    5624	STM32N647X0HXQ_ROMxspi2.ld
+100%  
+	    New File  		    6031	STM32N647X0HXQ_ROMxspi2_RAMxspi1.ld
+100%  
+	    New File  		    5754	STM32N647X0HXQ_ROMxspi3_RAMxspi1xspi2.ld
+100%  
+	  New Dir          1	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\.settings\
+	    New File  		    2171	language.settings.xml
+100%  
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Application\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Application\User\
+	  New Dir          2	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Application\User\Core\
+	    New File  		    2847	syscalls.c
+100%  
+	    New File  		    2726	sysmem.c
+100%  
+	  New Dir          1	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Application\User\Startup\
+	    New File  		   40214	startup_stm32n647x0hxq.s
+100%  
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Application\User\STM32_MW_CAMERA\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Application\User\STM32_MW_CAMERA\Inc\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Application\User\STM32_MW_ISP\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Application\User\STM32_MW_ISP\Inc\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Drivers\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Drivers\BSP\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Drivers\BSP\BUS\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Drivers\BSP\HyperRAM\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Drivers\BSP\Inc\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Drivers\BSP\LCD\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Drivers\BSP\LED\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Drivers\BSP\NORFlash\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Drivers\BSP\UART\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Drivers\CMSIS\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Drivers\CMSIS\DSP\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Drivers\CMSIS\DSP\Inc\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Drivers\STM32N6xx_HAL_Driver\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Middlewares\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Middlewares\AI\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Middlewares\AI\Inc\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Middlewares\AI\Lib\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Middlewares\AI\Npu\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Middlewares\AI\Npu\Devices\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Middlewares\AI\Npu\Devices\STM32N6XX\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Middlewares\AI\Npu\ll_aton\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Middlewares\STM32_MW_CAMERA\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Middlewares\STM32_MW_CAMERA\Inc\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Middlewares\STM32_MW_CAMERA\sensors\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Middlewares\STM32_MW_CAMERA\sensors\imx335\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Middlewares\STM32_MW_CAMERA\STM32_MW_CAMERA\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Middlewares\STM32_MW_ISP\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Middlewares\STM32_MW_ISP\Inc\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Middlewares\STM32_MW_ISP\isp\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Middlewares\STM32_MW_ISP\Lib\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Middlewares\STM32_VISION_MODELS_PP\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Middlewares\STM32_VISION_MODELS_PP\Inc\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Model\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Model\Inc\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Utilities\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Utilities\lcd\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Utilities\lcd\Inc\
+	  New Dir          0	C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_FINAL\04_Integrated_C\998_ECG250_BoardPP\STM32CubeIDE\Appli\Utilities\lcd\Src\
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :       101        99         2         0         0         0
+   Files :       143       143         0         0         0         0
+   Bytes :   17.92 m   17.92 m         0         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+
+
+   Speed :           112,532,221 Bytes/sec.
+   Speed :             6,439.146 MegaBytes/min.
+   Ended : 2026年12月16日 17:09:14
+

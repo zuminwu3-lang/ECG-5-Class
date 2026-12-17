@@ -1,0 +1,350 @@
+{
+    "version": "4.0",
+    "environment": {
+        "generated_model": {
+            "model_files": [
+                {
+                    "name": "ai_ito_beat_decoder_OE_3_4_0.onnx",
+                    "signature": "0xf511f179172b256a6fcf596c16991f46"
+                }
+            ],
+            "name": "network",
+            "generated_time": "2026-12-10T08:27:24+0800"
+        },
+        "tools": [
+            {
+                "name": "ST.EdgeAI.Core",
+                "version": "4.1.0-20732 33a7f37f5",
+                "arguments": "analyze --target stm32n6 --st-neural-art --model NPU_NEW\\AI_Generator\\Output\\ai_ito_beat_decoder.onnx --name ai_ito_gen --output NPU_NEW\\AI_Generator\\STEdgeAI_NPU --no-workspace --with-report",
+                "environment": [],
+                "input_model": {
+                    "model_files": [
+                        {
+                            "name": "ai_ito_beat_decoder.onnx",
+                            "signature": "0x1e0da99794c2721372f383b62aec8b57"
+                        }
+                    ],
+                    "name": "ai_ito_beat_decoder",
+                    "type": "onnx",
+                    "size": 110080,
+                    "n_params": 27520
+                }
+            }
+        ],
+        "test_name": "",
+        "network_signature": "0x8e0719ae5a228d09"
+    },
+    "model_info": {
+        "original_inputs": [
+            {
+                "name": "condition_latent",
+                "data_format": {
+                    "type": "FLOAT",
+                    "size": 32,
+                    "scale": [],
+                    "zero": [],
+                    "quantizer": "NONE"
+                },
+                "shape": [
+                    1,
+                    13
+                ],
+                "shape_map": [
+                    "BATCH",
+                    "CH"
+                ],
+                "c_shape_map": [
+                    "BATCH",
+                    "CH"
+                ]
+            }
+        ],
+        "original_outputs": [
+            {
+                "name": "beat_template",
+                "data_format": {
+                    "type": "FLOAT",
+                    "size": 32,
+                    "scale": [],
+                    "zero": [],
+                    "quantizer": "NONE"
+                },
+                "shape": [
+                    1,
+                    12,
+                    32
+                ],
+                "shape_map": [
+                    "BATCH",
+                    "H",
+                    "CH"
+                ],
+                "c_shape_map": [
+                    "BATCH",
+                    "H",
+                    "CH"
+                ]
+            }
+        ]
+    },
+    "tensors": {
+        "Input_0_out_0": {
+            "format": {
+                "params": [
+                    null,
+                    null
+                ],
+                "class": "float32",
+                "type": "FLOAT32"
+            },
+            "data_channel_position": "CHLAST",
+            "data_channel_batch": 1,
+            "user_allocated": false
+        },
+        "Constant_1_out_0": {
+            "format": {
+                "params": [
+                    null,
+                    null
+                ],
+                "class": "float32",
+                "type": "FLOAT32"
+            }
+        },
+        "Constant_2_out_0": {
+            "format": {
+                "params": [
+                    null,
+                    null
+                ],
+                "class": "float32",
+                "type": "FLOAT32"
+            }
+        },
+        "Constant_3_out_0": {
+            "format": {
+                "params": [
+                    null,
+                    null
+                ],
+                "class": "float32",
+                "type": "FLOAT32"
+            }
+        },
+        "Constant_4_out_0": {
+            "format": {
+                "params": [
+                    null,
+                    null
+                ],
+                "class": "float32",
+                "type": "FLOAT32"
+            }
+        },
+        "Constant_5_out_0": {
+            "format": {
+                "params": [
+                    null,
+                    null
+                ],
+                "class": "float32",
+                "type": "FLOAT32"
+            }
+        },
+        "Constant_6_out_0": {
+            "format": {
+                "params": [
+                    null,
+                    null
+                ],
+                "class": "float32",
+                "type": "FLOAT32"
+            }
+        },
+        "Gemm_7_weights": {
+            "format": {
+                "params": [
+                    null,
+                    null
+                ],
+                "class": "float32",
+                "type": "FLOAT32"
+            }
+        },
+        "Gemm_7_bias": {
+            "format": {
+                "params": [
+                    null,
+                    null
+                ],
+                "class": "float32",
+                "type": "FLOAT32"
+            }
+        },
+        "Gemm_7_out_0": {
+            "format": {
+                "params": [
+                    null,
+                    null
+                ],
+                "class": "float32",
+                "type": "FLOAT32"
+            }
+        },
+        "Relu_8_out_0": {
+            "format": {
+                "params": [
+                    null,
+                    null
+                ],
+                "class": "float32",
+                "type": "FLOAT32"
+            }
+        },
+        "Gemm_9_weights": {
+            "format": {
+                "params": [
+                    null,
+                    null
+                ],
+                "class": "float32",
+                "type": "FLOAT32"
+            }
+        },
+        "Gemm_9_bias": {
+            "format": {
+                "params": [
+                    null,
+                    null
+                ],
+                "class": "float32",
+                "type": "FLOAT32"
+            }
+        },
+        "Gemm_9_out_0": {
+            "format": {
+                "params": [
+                    null,
+                    null
+                ],
+                "class": "float32",
+                "type": "FLOAT32"
+            }
+        },
+        "Relu_10_out_0": {
+            "format": {
+                "params": [
+                    null,
+                    null
+                ],
+                "class": "float32",
+                "type": "FLOAT32"
+            }
+        },
+        "Gemm_11_weights": {
+            "format": {
+                "params": [
+                    null,
+                    null
+                ],
+                "class": "float32",
+                "type": "FLOAT32"
+            }
+        },
+        "Gemm_11_bias": {
+            "format": {
+                "params": [
+                    null,
+                    null
+                ],
+                "class": "float32",
+                "type": "FLOAT32"
+            }
+        },
+        "Gemm_11_out_0": {
+            "format": {
+                "params": [
+                    null,
+                    null
+                ],
+                "class": "float32",
+                "type": "FLOAT32"
+            }
+        },
+        "Reshape_12_out_0": {
+            "format": {
+                "params": [
+                    null,
+                    null
+                ],
+                "class": "float32",
+                "type": "FLOAT32"
+            },
+            "data_channel_position": "CHLAST",
+            "data_channel_batch": 1,
+            "user_allocated": false
+        }
+    },
+    "nodes": {
+        "Constant_1": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Constant_2": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Constant_3": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Constant_4": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Constant_5": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Constant_6": {
+            "names": [
+                "__FE_GENERATED__"
+            ]
+        },
+        "Gemm_7": {
+            "names": [
+                "_network_network_0_Gemm_output_0"
+            ]
+        },
+        "Relu_8": {
+            "names": [
+                "_network_network_1_Relu_output_0"
+            ]
+        },
+        "Gemm_9": {
+            "names": [
+                "_network_network_2_Gemm_output_0"
+            ]
+        },
+        "Relu_10": {
+            "names": [
+                "_network_network_3_Relu_output_0"
+            ]
+        },
+        "Gemm_11": {
+            "names": [
+                "_network_network_4_Gemm_output_0"
+            ]
+        },
+        "Reshape_12": {
+            "names": [
+                "beat_template"
+            ]
+        }
+    }
+}

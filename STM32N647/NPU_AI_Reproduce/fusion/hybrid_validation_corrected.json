@@ -1,0 +1,959 @@
+{
+  "method": "conditional VAE morphology + Ito phase/timing; direct output without filter",
+  "metric": "agreement with frozen five-class classifier; not diagnostic accuracy",
+  "physical_board_validated": false,
+  "clinical_claim": false,
+  "amplitude_scale_contract": "decoder output remains normalized; ecg_generator.c applies one 3.0 mV scale",
+  "selection_settings": [
+    {
+      "bpm": 60,
+      "noise": 40,
+      "seed": 101
+    },
+    {
+      "bpm": 60,
+      "noise": 180,
+      "seed": 919
+    },
+    {
+      "bpm": 72,
+      "noise": 40,
+      "seed": 101
+    },
+    {
+      "bpm": 72,
+      "noise": 180,
+      "seed": 919
+    },
+    {
+      "bpm": 90,
+      "noise": 40,
+      "seed": 101
+    },
+    {
+      "bpm": 90,
+      "noise": 180,
+      "seed": 919
+    }
+  ],
+  "held_out_settings": [
+    {
+      "bpm": 65,
+      "noise": 0,
+      "seed": 7
+    },
+    {
+      "bpm": 65,
+      "noise": 120,
+      "seed": 42
+    },
+    {
+      "bpm": 65,
+      "noise": 240,
+      "seed": 2026
+    },
+    {
+      "bpm": 75,
+      "noise": 0,
+      "seed": 7
+    },
+    {
+      "bpm": 75,
+      "noise": 120,
+      "seed": 42
+    },
+    {
+      "bpm": 75,
+      "noise": 240,
+      "seed": 2026
+    },
+    {
+      "bpm": 85,
+      "noise": 0,
+      "seed": 7
+    },
+    {
+      "bpm": 85,
+      "noise": 120,
+      "seed": 42
+    },
+    {
+      "bpm": 85,
+      "noise": 240,
+      "seed": 2026
+    }
+  ],
+  "search": [
+    {
+      "mix": 0.1,
+      "matches": 29,
+      "count": 30,
+      "mean_margin": 0.33279624382654827,
+      "worst_margin": -0.0025707483291625977
+    }
+  ],
+  "selected_mix": 0.1,
+  "held_out": {
+    "matches": 45,
+    "count": 45,
+    "mean_margin": 0.38383025527000425,
+    "worst_margin": 0.06667357683181763,
+    "rows": [
+      {
+        "category": "NORM",
+        "mix": 0.1,
+        "bpm": 65,
+        "noise": 0,
+        "seed": 7,
+        "prediction": "NORM",
+        "probabilities": [
+          0.76640385389328,
+          0.5270557403564453,
+          0.018931107595562935,
+          0.5001522302627563,
+          0.3207972049713135
+        ],
+        "match": true,
+        "target_margin": 0.23934811353683472,
+        "max_abs_mv": 0.30100002884864807,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "NORM",
+        "mix": 0.1,
+        "bpm": 65,
+        "noise": 120,
+        "seed": 42,
+        "prediction": "NORM",
+        "probabilities": [
+          0.7586675882339478,
+          0.5342686176300049,
+          0.01976494863629341,
+          0.5119260549545288,
+          0.3529084622859955
+        ],
+        "match": true,
+        "target_margin": 0.22439897060394287,
+        "max_abs_mv": 0.39100003242492676,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "NORM",
+        "mix": 0.1,
+        "bpm": 65,
+        "noise": 240,
+        "seed": 2026,
+        "prediction": "NORM",
+        "probabilities": [
+          0.7596009373664856,
+          0.5065708756446838,
+          0.014885710552334785,
+          0.5452322363853455,
+          0.3682311475276947
+        ],
+        "match": true,
+        "target_margin": 0.21436870098114014,
+        "max_abs_mv": 0.4000000059604645,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "NORM",
+        "mix": 0.1,
+        "bpm": 75,
+        "noise": 0,
+        "seed": 7,
+        "prediction": "NORM",
+        "probabilities": [
+          0.8110482692718506,
+          0.4659844934940338,
+          0.02337467111647129,
+          0.47585898637771606,
+          0.2635882496833801
+        ],
+        "match": true,
+        "target_margin": 0.3351892828941345,
+        "max_abs_mv": 0.2639999985694885,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "NORM",
+        "mix": 0.1,
+        "bpm": 75,
+        "noise": 120,
+        "seed": 42,
+        "prediction": "NORM",
+        "probabilities": [
+          0.8132317066192627,
+          0.45766448974609375,
+          0.022016214206814766,
+          0.4463338553905487,
+          0.27073508501052856
+        ],
+        "match": true,
+        "target_margin": 0.35556721687316895,
+        "max_abs_mv": 0.35500001907348633,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "NORM",
+        "mix": 0.1,
+        "bpm": 75,
+        "noise": 240,
+        "seed": 2026,
+        "prediction": "NORM",
+        "probabilities": [
+          0.7963194251060486,
+          0.4247201681137085,
+          0.02505858615040779,
+          0.4706425070762634,
+          0.28798940777778625
+        ],
+        "match": true,
+        "target_margin": 0.32567691802978516,
+        "max_abs_mv": 0.3890000283718109,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "NORM",
+        "mix": 0.1,
+        "bpm": 85,
+        "noise": 0,
+        "seed": 7,
+        "prediction": "NORM",
+        "probabilities": [
+          0.7759478092193604,
+          0.44408118724823,
+          0.03767426684498787,
+          0.5106589794158936,
+          0.20769548416137695
+        ],
+        "match": true,
+        "target_margin": 0.2652888298034668,
+        "max_abs_mv": 0.23200000822544098,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "NORM",
+        "mix": 0.1,
+        "bpm": 85,
+        "noise": 120,
+        "seed": 42,
+        "prediction": "NORM",
+        "probabilities": [
+          0.7757402658462524,
+          0.4392799735069275,
+          0.03886844217777252,
+          0.4280146360397339,
+          0.1838884949684143
+        ],
+        "match": true,
+        "target_margin": 0.33646029233932495,
+        "max_abs_mv": 0.328000009059906,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "NORM",
+        "mix": 0.1,
+        "bpm": 85,
+        "noise": 240,
+        "seed": 2026,
+        "prediction": "NORM",
+        "probabilities": [
+          0.7590475082397461,
+          0.4313628673553467,
+          0.04126955196261406,
+          0.48794999718666077,
+          0.23075196146965027
+        ],
+        "match": true,
+        "target_margin": 0.2710975110530853,
+        "max_abs_mv": 0.33900001645088196,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "MI",
+        "mix": 0.1,
+        "bpm": 65,
+        "noise": 0,
+        "seed": 7,
+        "prediction": "MI",
+        "probabilities": [
+          0.11711178719997406,
+          0.9601929187774658,
+          0.05853736400604248,
+          0.21709014475345612,
+          0.1266331672668457
+        ],
+        "match": true,
+        "target_margin": 0.7431027889251709,
+        "max_abs_mv": 1.0110000371932983,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "MI",
+        "mix": 0.1,
+        "bpm": 65,
+        "noise": 120,
+        "seed": 42,
+        "prediction": "MI",
+        "probabilities": [
+          0.16178569197654724,
+          0.9447455406188965,
+          0.06358955800533295,
+          0.1768481284379959,
+          0.14421822130680084
+        ],
+        "match": true,
+        "target_margin": 0.7678974270820618,
+        "max_abs_mv": 1.0920000076293945,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "MI",
+        "mix": 0.1,
+        "bpm": 65,
+        "noise": 240,
+        "seed": 2026,
+        "prediction": "MI",
+        "probabilities": [
+          0.15305830538272858,
+          0.9421119093894958,
+          0.07559621334075928,
+          0.20260584354400635,
+          0.16839802265167236
+        ],
+        "match": true,
+        "target_margin": 0.7395060658454895,
+        "max_abs_mv": 1.1120001077651978,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "MI",
+        "mix": 0.1,
+        "bpm": 75,
+        "noise": 0,
+        "seed": 7,
+        "prediction": "MI",
+        "probabilities": [
+          0.11467643082141876,
+          0.9699677228927612,
+          0.05629350244998932,
+          0.12212446331977844,
+          0.04941415414214134
+        ],
+        "match": true,
+        "target_margin": 0.8478432893753052,
+        "max_abs_mv": 0.8770000338554382,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "MI",
+        "mix": 0.1,
+        "bpm": 75,
+        "noise": 120,
+        "seed": 42,
+        "prediction": "MI",
+        "probabilities": [
+          0.14726705849170685,
+          0.9592728018760681,
+          0.058591682463884354,
+          0.08986309170722961,
+          0.05151473358273506
+        ],
+        "match": true,
+        "target_margin": 0.8120057582855225,
+        "max_abs_mv": 0.9580000638961792,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "MI",
+        "mix": 0.1,
+        "bpm": 75,
+        "noise": 240,
+        "seed": 2026,
+        "prediction": "MI",
+        "probabilities": [
+          0.13792002201080322,
+          0.9529651403427124,
+          0.08568226546049118,
+          0.10709129273891449,
+          0.0648643895983696
+        ],
+        "match": true,
+        "target_margin": 0.8150451183319092,
+        "max_abs_mv": 1.0040000677108765,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "MI",
+        "mix": 0.1,
+        "bpm": 85,
+        "noise": 0,
+        "seed": 7,
+        "prediction": "MI",
+        "probabilities": [
+          0.10184305161237717,
+          0.9689128994941711,
+          0.08808684349060059,
+          0.08950283378362656,
+          0.023495197296142578
+        ],
+        "match": true,
+        "target_margin": 0.8670698404312134,
+        "max_abs_mv": 0.7800000309944153,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "MI",
+        "mix": 0.1,
+        "bpm": 85,
+        "noise": 120,
+        "seed": 42,
+        "prediction": "MI",
+        "probabilities": [
+          0.10475388169288635,
+          0.9662348031997681,
+          0.12243511527776718,
+          0.054726872593164444,
+          0.020810473710298538
+        ],
+        "match": true,
+        "target_margin": 0.8437997102737427,
+        "max_abs_mv": 0.8580000400543213,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "MI",
+        "mix": 0.1,
+        "bpm": 85,
+        "noise": 240,
+        "seed": 2026,
+        "prediction": "MI",
+        "probabilities": [
+          0.0771094560623169,
+          0.9651286602020264,
+          0.1659221202135086,
+          0.07301172614097595,
+          0.026954244822263718
+        ],
+        "match": true,
+        "target_margin": 0.799206554889679,
+        "max_abs_mv": 0.8790000677108765,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "STTC",
+        "mix": 0.1,
+        "bpm": 65,
+        "noise": 0,
+        "seed": 7,
+        "prediction": "STTC",
+        "probabilities": [
+          0.026297997683286667,
+          0.5870964527130127,
+          0.9085074067115784,
+          0.5393118858337402,
+          0.7122642993927002
+        ],
+        "match": true,
+        "target_margin": 0.19624310731887817,
+        "max_abs_mv": 1.253000020980835,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "STTC",
+        "mix": 0.1,
+        "bpm": 65,
+        "noise": 120,
+        "seed": 42,
+        "prediction": "STTC",
+        "probabilities": [
+          0.023259101435542107,
+          0.5660926699638367,
+          0.9234868288040161,
+          0.5260903835296631,
+          0.7662772536277771
+        ],
+        "match": true,
+        "target_margin": 0.157209575176239,
+        "max_abs_mv": 1.3540000915527344,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "STTC",
+        "mix": 0.1,
+        "bpm": 65,
+        "noise": 240,
+        "seed": 2026,
+        "prediction": "STTC",
+        "probabilities": [
+          0.026413191109895706,
+          0.5660926699638367,
+          0.9194420576095581,
+          0.5497790575027466,
+          0.7393913269042969
+        ],
+        "match": true,
+        "target_margin": 0.18005073070526123,
+        "max_abs_mv": 1.3970000743865967,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "STTC",
+        "mix": 0.1,
+        "bpm": 75,
+        "noise": 0,
+        "seed": 7,
+        "prediction": "STTC",
+        "probabilities": [
+          0.008842971175909042,
+          0.590412974357605,
+          0.9797115325927734,
+          0.2514075040817261,
+          0.3952462077140808
+        ],
+        "match": true,
+        "target_margin": 0.38929855823516846,
+        "max_abs_mv": 1.0890001058578491,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "STTC",
+        "mix": 0.1,
+        "bpm": 75,
+        "noise": 120,
+        "seed": 42,
+        "prediction": "STTC",
+        "probabilities": [
+          0.008444519713521004,
+          0.5028521418571472,
+          0.9851511716842651,
+          0.2098524272441864,
+          0.4526267647743225
+        ],
+        "match": true,
+        "target_margin": 0.4822990298271179,
+        "max_abs_mv": 1.183000087738037,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "STTC",
+        "mix": 0.1,
+        "bpm": 75,
+        "noise": 240,
+        "seed": 2026,
+        "prediction": "STTC",
+        "probabilities": [
+          0.009699543938040733,
+          0.4856265187263489,
+          0.9838991165161133,
+          0.205863356590271,
+          0.4220983684062958
+        ],
+        "match": true,
+        "target_margin": 0.4982725977897644,
+        "max_abs_mv": 1.2590000629425049,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "STTC",
+        "mix": 0.1,
+        "bpm": 85,
+        "noise": 0,
+        "seed": 7,
+        "prediction": "STTC",
+        "probabilities": [
+          0.0037601282820105553,
+          0.7176923751831055,
+          0.9867135286331177,
+          0.10492555797100067,
+          0.15139515697956085
+        ],
+        "match": true,
+        "target_margin": 0.2690211534500122,
+        "max_abs_mv": 0.9630000591278076,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "STTC",
+        "mix": 0.1,
+        "bpm": 85,
+        "noise": 120,
+        "seed": 42,
+        "prediction": "STTC",
+        "probabilities": [
+          0.0041517289355397224,
+          0.5415345430374146,
+          0.9918657541275024,
+          0.07658381760120392,
+          0.1818399727344513
+        ],
+        "match": true,
+        "target_margin": 0.4503312110900879,
+        "max_abs_mv": 1.058000087738037,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "STTC",
+        "mix": 0.1,
+        "bpm": 85,
+        "noise": 240,
+        "seed": 2026,
+        "prediction": "STTC",
+        "probabilities": [
+          0.005082416348159313,
+          0.5735944509506226,
+          0.9889807105064392,
+          0.07868754118680954,
+          0.17986327409744263
+        ],
+        "match": true,
+        "target_margin": 0.41538625955581665,
+        "max_abs_mv": 1.1050000190734863,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "CD",
+        "mix": 0.1,
+        "bpm": 65,
+        "noise": 0,
+        "seed": 7,
+        "prediction": "CD",
+        "probabilities": [
+          0.05539808049798012,
+          0.44799742102622986,
+          0.1678527444601059,
+          0.933752715587616,
+          0.5635330677032471
+        ],
+        "match": true,
+        "target_margin": 0.3702196478843689,
+        "max_abs_mv": 1.3260000944137573,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "CD",
+        "mix": 0.1,
+        "bpm": 65,
+        "noise": 120,
+        "seed": 42,
+        "prediction": "CD",
+        "probabilities": [
+          0.06518827378749847,
+          0.4377959072589874,
+          0.16231881082057953,
+          0.9309221506118774,
+          0.5629543662071228
+        ],
+        "match": true,
+        "target_margin": 0.36796778440475464,
+        "max_abs_mv": 1.3920000791549683,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "CD",
+        "mix": 0.1,
+        "bpm": 65,
+        "noise": 240,
+        "seed": 2026,
+        "prediction": "CD",
+        "probabilities": [
+          0.0630488246679306,
+          0.4741595387458801,
+          0.16349904239177704,
+          0.9333162903785706,
+          0.5211891531944275
+        ],
+        "match": true,
+        "target_margin": 0.41212713718414307,
+        "max_abs_mv": 1.4240000247955322,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "CD",
+        "mix": 0.1,
+        "bpm": 75,
+        "noise": 0,
+        "seed": 7,
+        "prediction": "CD",
+        "probabilities": [
+          0.03831641748547554,
+          0.6646838188171387,
+          0.18675465881824493,
+          0.9542028903961182,
+          0.4082798957824707
+        ],
+        "match": true,
+        "target_margin": 0.2895190715789795,
+        "max_abs_mv": 1.1410000324249268,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "CD",
+        "mix": 0.1,
+        "bpm": 75,
+        "noise": 120,
+        "seed": 42,
+        "prediction": "CD",
+        "probabilities": [
+          0.04437694698572159,
+          0.6229484677314758,
+          0.18013635277748108,
+          0.9539992809295654,
+          0.4082798957824707
+        ],
+        "match": true,
+        "target_margin": 0.3310508131980896,
+        "max_abs_mv": 1.2110000848770142,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "CD",
+        "mix": 0.1,
+        "bpm": 75,
+        "noise": 240,
+        "seed": 2026,
+        "prediction": "CD",
+        "probabilities": [
+          0.03780918940901756,
+          0.642615556716919,
+          0.18910138309001923,
+          0.9559004902839661,
+          0.39818286895751953
+        ],
+        "match": true,
+        "target_margin": 0.3132849335670471,
+        "max_abs_mv": 1.2700001001358032,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "CD",
+        "mix": 0.1,
+        "bpm": 85,
+        "noise": 0,
+        "seed": 7,
+        "prediction": "CD",
+        "probabilities": [
+          0.012681499123573303,
+          0.8958976864814758,
+          0.1343294084072113,
+          0.9625712633132935,
+          0.18523430824279785
+        ],
+        "match": true,
+        "target_margin": 0.06667357683181763,
+        "max_abs_mv": 1.0080000162124634,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "CD",
+        "mix": 0.1,
+        "bpm": 85,
+        "noise": 120,
+        "seed": 42,
+        "prediction": "CD",
+        "probabilities": [
+          0.016909155994653702,
+          0.8731826543807983,
+          0.13284248113632202,
+          0.9622815847396851,
+          0.19411596655845642
+        ],
+        "match": true,
+        "target_margin": 0.08909893035888672,
+        "max_abs_mv": 1.0750000476837158,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "CD",
+        "mix": 0.1,
+        "bpm": 85,
+        "noise": 240,
+        "seed": 2026,
+        "prediction": "CD",
+        "probabilities": [
+          0.01400294341146946,
+          0.8829585909843445,
+          0.15572220087051392,
+          0.9653890132904053,
+          0.20332282781600952
+        ],
+        "match": true,
+        "target_margin": 0.08243042230606079,
+        "max_abs_mv": 1.1060000658035278,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "HYP",
+        "mix": 0.1,
+        "bpm": 65,
+        "noise": 0,
+        "seed": 7,
+        "prediction": "HYP",
+        "probabilities": [
+          0.0243536364287138,
+          0.4329359531402588,
+          0.5624586939811707,
+          0.6861101984977722,
+          0.9543149471282959
+        ],
+        "match": true,
+        "target_margin": 0.2682047486305237,
+        "max_abs_mv": 3.686000108718872,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "HYP",
+        "mix": 0.1,
+        "bpm": 65,
+        "noise": 120,
+        "seed": 42,
+        "prediction": "HYP",
+        "probabilities": [
+          0.02636021189391613,
+          0.39935392141342163,
+          0.54401034116745,
+          0.6861101984977722,
+          0.9587581157684326
+        ],
+        "match": true,
+        "target_margin": 0.2726479172706604,
+        "max_abs_mv": 3.8580002784729004,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "HYP",
+        "mix": 0.1,
+        "bpm": 65,
+        "noise": 240,
+        "seed": 2026,
+        "prediction": "HYP",
+        "probabilities": [
+          0.031102443113923073,
+          0.41939568519592285,
+          0.5186144709587097,
+          0.695307731628418,
+          0.9518270492553711
+        ],
+        "match": true,
+        "target_margin": 0.2565193176269531,
+        "max_abs_mv": 3.874000072479248,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "HYP",
+        "mix": 0.1,
+        "bpm": 75,
+        "noise": 0,
+        "seed": 7,
+        "prediction": "HYP",
+        "probabilities": [
+          0.02900983951985836,
+          0.44790077209472656,
+          0.5873665809631348,
+          0.7326857447624207,
+          0.9655765295028687
+        ],
+        "match": true,
+        "target_margin": 0.232890784740448,
+        "max_abs_mv": 3.201000213623047,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "HYP",
+        "mix": 0.1,
+        "bpm": 75,
+        "noise": 120,
+        "seed": 42,
+        "prediction": "HYP",
+        "probabilities": [
+          0.030469555407762527,
+          0.39172762632369995,
+          0.5474357008934021,
+          0.7128308415412903,
+          0.9701178073883057
+        ],
+        "match": true,
+        "target_margin": 0.2572869658470154,
+        "max_abs_mv": 3.38100004196167,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "HYP",
+        "mix": 0.1,
+        "bpm": 75,
+        "noise": 240,
+        "seed": 2026,
+        "prediction": "HYP",
+        "probabilities": [
+          0.027686569839715958,
+          0.42763063311576843,
+          0.5357614755630493,
+          0.7232735753059387,
+          0.9665824174880981
+        ],
+        "match": true,
+        "target_margin": 0.24330884218215942,
+        "max_abs_mv": 3.442000150680542,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "HYP",
+        "mix": 0.1,
+        "bpm": 85,
+        "noise": 0,
+        "seed": 7,
+        "prediction": "HYP",
+        "probabilities": [
+          0.02346094325184822,
+          0.509671688079834,
+          0.6379275321960449,
+          0.8093712329864502,
+          0.958702564239502
+        ],
+        "match": true,
+        "target_margin": 0.14933133125305176,
+        "max_abs_mv": 2.8390002250671387,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "HYP",
+        "mix": 0.1,
+        "bpm": 85,
+        "noise": 120,
+        "seed": 42,
+        "prediction": "HYP",
+        "probabilities": [
+          0.027345405891537666,
+          0.4383927285671234,
+          0.6131907105445862,
+          0.773584246635437,
+          0.9686825275421143
+        ],
+        "match": true,
+        "target_margin": 0.19509828090667725,
+        "max_abs_mv": 3.013000249862671,
+        "clipped_fraction": 0.0
+      },
+      {
+        "category": "HYP",
+        "mix": 0.1,
+        "bpm": 85,
+        "noise": 240,
+        "seed": 2026,
+        "prediction": "HYP",
+        "probabilities": [
+          0.02560722827911377,
+          0.4892623722553253,
+          0.654970645904541,
+          0.7324531078338623,
+          0.9661694765090942
+        ],
+        "match": true,
+        "target_margin": 0.23371636867523193,
+        "max_abs_mv": 3.0310001373291016,
+        "clipped_fraction": 0.0
+      }
+    ]
+  }
+}

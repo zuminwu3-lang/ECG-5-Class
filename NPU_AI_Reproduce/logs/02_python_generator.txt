@@ -1,1 +1,0 @@
-{"figures": 5, "summary": "C:\\STUDY\\ecg5\\ptbxl-ecg-analysis-main\\NPU_AI_Reproduce\\python_generator\\reference_summary.json"}

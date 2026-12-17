@@ -1,0 +1,9 @@
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/app.c:30:13:stream_stop	1
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/app.c:56:12:stream_read	8
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/app.c:94:17:now_ms	1
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/app.c:31:12:stream_start	7
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/app.c:75:12:generate	10
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/app.c:93:13:send_bytes	2
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/app.c:69:12:stream_snapshot	5
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/app.c:95:12:infer	14
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/app.c:114:6:app_run	22

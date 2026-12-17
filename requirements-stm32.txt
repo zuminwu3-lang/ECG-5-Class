@@ -1,3 +1,0 @@
-onnx>=1.22,<2
-onnxruntime>=1.30,<2
-pyserial>=3.5,<4

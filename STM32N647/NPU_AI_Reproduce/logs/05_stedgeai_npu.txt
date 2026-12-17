@@ -1,0 +1,305 @@
+ST Edge AI Core v4.1.0-20732 33a7f37f5
+
+PASS:   0%|          | 0/108 [00:00<?, ?it/s]
+PASS:  10%|█         | 11/108 [00:00<00:01, 94.46it/s]
+                                                      
+WARNING: _network_network_0_Gemm_output_0 is not quantized
+
+PASS:  10%|█         | 11/108 [00:00<00:01, 94.46it/s]
+                                                      
+WARNING: _network_network_1_Relu_output_0 is not quantized
+
+PASS:  10%|█         | 11/108 [00:00<00:01, 94.46it/s]
+                                                      
+WARNING: _network_network_2_Gemm_output_0 is not quantized
+
+PASS:  10%|█         | 11/108 [00:00<00:01, 94.46it/s]
+                                                      
+WARNING: _network_network_3_Relu_output_0 is not quantized
+
+PASS:  10%|█         | 11/108 [00:00<00:01, 94.46it/s]
+                                                      
+WARNING: _network_network_4_Gemm_output_0 is not quantized
+
+PASS:  10%|█         | 11/108 [00:00<00:01, 94.46it/s]
+                                                      
+WARNING: beat_template is not quantized
+
+PASS:  10%|█         | 11/108 [00:00<00:01, 94.46it/s]
+PASS:  92%|█████████▏| 99/108 [00:00<00:00, 448.51it/s]
+                                                       
+ >>>> EXECUTING NEURAL ART COMPILER
+
+PASS:  92%|█████████▏| 99/108 [00:00<00:00, 448.51it/s]
+                                                       
+   C:/ST/STEdgeAI/4.1/Utilities/windows/atonn.exe -i "C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI_Reproduce/stedgeai/NPU/ai_ito_beat_decoder_OE_3_4_0.onnx" --json-quant-file "C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI_Reproduce/stedgeai/NPU/ai_ito_beat_decoder_OE_3_4_0_Q.json" -g "ai_ito_gen.c" --load-mdesc "C:/ST/STEdgeAI/4.1/Utilities/configs/stm32n6.mdesc" --load-mpool "C:/ST/STEdgeAI/4.1/Utilities/windows/targets/stm32/resources/NPU/STM32N6xx/stm32n6.mpool" --load-cdesc C:/ST/STEdgeAI/4.1/Utilities/configs/cortex-m55.cdesc --save-mpool-file "C:/Users/MI/AppData/Local/Temp/STEdgeAI_ws_y5jsi6nb/neural_art__ai_ito_gen/stm32n6.mpool" --out-dir-prefix "C:/Users/MI/AppData/Local/Temp/STEdgeAI_ws_y5jsi6nb/neural_art__ai_ito_gen/" --network-name "ai_ito_gen" --native-float --cache-maintenance --Ocache-opt --enable-virtual-mem-pools --Os --Oauto-sched --enable-epoch-controller --output-info-file "c_info.json" --generate-stai
+
+PASS:  92%|█████████▏| 99/108 [00:00<00:00, 448.51it/s]
+                                                       
+ <<<< DONE EXECUTING NEURAL ART COMPILER
+
+PASS:  92%|█████████▏| 99/108 [00:00<00:00, 448.51it/s]
+                                                       
+Elapsed time (Neural Art compiler): 0.304s
+
+PASS:  92%|█████████▏| 99/108 [00:00<00:00, 448.51it/s]
+                                                       
+ >>>> EXECUTING EPOCH_CONTROLLER POST_PROCESSING
+
+PASS:  92%|█████████▏| 99/108 [00:00<00:00, 448.51it/s]
+                                                       
+ <<<< DONE EXECUTING EPOCH_CONTROLLER POST_PROCESSING
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+ 
+ Exec/report summary (analyze)
+ ----------------------------------------------------------------------------------------------------------------------------
+ model file         :   C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI_Reproduce/training/retrained/ai_ito_beat_decoder.onnx   
+ type               :   onnx                                                                                                 
+ c_name             :   ai_ito_gen                                                                                           
+ compression        :   lossless                                                                                             
+ options            :   allocate-inputs, allocate-outputs, use-lite-runtime, use-st-ai                                       
+ optimization       :   balanced                                                                                             
+ target/series      :   stm32n6npu/stm32n6                                                                                   
+ workspace dir      :   C:/Users/MI/AppData/Local/Temp/STEdgeAI_ws_y5jsi6nb                                                  
+ output dir         :   C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI_Reproduce/stedgeai/NPU                                  
+ model_fmt          :   float                                                                                                
+ model_name         :   ai_ito_beat_decoder                                                                                  
+ model_hash         :   0x1e0da99794c2721372f383b62aec8b57                                                                   
+ params #           :   27,520 items (107.50 KiB)                                                                            
+ ----------------------------------------------------------------------------------------------------------------------------
+ input 1/1          :   'Input_0_out_0', f32<1x13>, 52 Bytes, activations                                                    
+ output 1/1         :   'Reshape_12_out_0', f32<1x12x32>, 1.50 KBytes, activations                                           
+ macc               :   27,280                                                                                               
+ weights (ro)       :   110,080 B (107.50 KiB) (1 segment)                                                                   
+ activations (rw)   :   3,072 B (3.00 KiB) (1 segment) *                                                                     
+ ram (total)        :   3,072 B (3.00 KiB) = 3,072 + 0 + 0                                                                   
+ ----------------------------------------------------------------------------------------------------------------------------
+ (*) 'input'/'output' buffers are allocated in the activations buffer
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+
+Computing AI RT data/code size (target/series='stm32n6npu'/'stm32n6')..
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+ -> compiler "gcc:arm-none-eabi-gcc" is not in the PATH
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+Compilation details
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+   ---------------------------------------------------------------------------------
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+Compiler version: 1.1.5-11
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+Compiler arguments:  -i C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_AI_Reproduce\stedgeai\NPU\ai_ito_beat_decoder_OE_3_4_0.onnx --json-quant-file C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_AI_Reproduce\stedgeai\NPU\ai_ito_beat_decoder_OE_3_4_0_Q.json -g ai_ito_gen.c --load-mdesc C:\ST\STEdgeAI\4.1\Utilities\configs\stm32n6.mdesc --load-mpool C:\ST\STEdgeAI\4.1\Utilities\windows\targets\stm32\resources\NPU\STM32N6xx\stm32n6.mpool --load-cdesc C:\ST\STEdgeAI\4.1\Utilities\configs\cortex-m55.cdesc --save-mpool-file C:\Users\MI\AppData\Local\Temp\STEdgeAI_ws_y5jsi6nb\neural_art__ai_ito_gen\stm32n6.mpool --out-dir-prefix C:\Users\MI\AppData\Local\Temp\STEdgeAI_ws_y5jsi6nb\neural_art__ai_ito_gen/ --network-name ai_ito_gen --native-float --cache-maintenance --Ocache-opt --enable-virtual-mem-pools --Os --Oauto-sched --enable-epoch-controller --output-info-file c_info.json --generate-stai
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+====================================================================================
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+Memory usage information  (input/output buffers are included in activations)
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+   ---------------------------------------------------------------------------------
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+	flexMEM    [0x34000000 - 0x34000000]:          0  B /          0  B  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+	cpuRAM1    [0x34064000 - 0x34064000]:          0  B /          0  B  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+	cpuRAM2    [0x34100000 - 0x34200000]:          0  B /      1.000 MB  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+	npuRAM3    [0x34200000 - 0x34270000]:          0  B /    448.000 kB  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+	npuRAM4    [0x34270000 - 0x342E0000]:          0  B /    448.000 kB  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+	npuRAM5    [0x342E0000 - 0x34350000]:      3.000 kB /    448.000 kB  (  0.67 % used) -- weights:          0  B (  0.00 % used)  activations:      3.000 kB (  0.67 % used)
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+	npuRAM6    [0x34350000 - 0x343C0000]:          0  B /    448.000 kB  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+	octoFlash  [0x71000000 - 0x78000000]:    107.500 kB /    112.000 MB  (  0.09 % used) -- weights:    107.500 kB (  0.09 % used)  activations:          0  B (  0.00 % used)
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+	hyperRAM   [0x90000000 - 0x92000000]:          0  B /     32.000 MB  (  0.00 % used) -- weights:          0  B (  0.00 % used)  activations:          0  B (  0.00 % used)
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+Total:                                           110.500 kB                                  -- weights:    107.500 kB                  activations:      3.000 kB
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+====================================================================================
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+Used memory ranges
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+   ---------------------------------------------------------------------------------
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+	npuRAM5    [0x342E0000 - 0x34350000]: 0x342E0000-0x342E0C00
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+	octoFlash  [0x71000000 - 0x78000000]: 0x71000000-0x7101AE00
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+====================================================================================
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+Epochs details
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+   ---------------------------------------------------------------------------------
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+Total number of epochs                               8
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+>> pure software (SW) epochs                         8
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+>> hybrid epochs (using both software and hardware)  0
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+>> pure hardware (HW or EC) epochs                   0  (implemented in 7 epoch controller blobs/meta epochs)
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
++----------------------+------+-------------+
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+| epoch ID             | Type |   Details   |
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
++----------------------+------+-------------+
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+| <no executed epochs> |  EC  |             |
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+| epoch_2              |  SW  | Conv(float) |
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+| <no executed epochs> |  EC  |             |
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+| epoch_4              |  SW  | Add(float)  |
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+| epoch_5              |  SW  | Relu(float) |
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+| <no executed epochs> |  EC  |             |
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+| epoch_7              |  SW  | Conv(float) |
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+| <no executed epochs> |  EC  |             |
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+| epoch_9              |  SW  | Add(float)  |
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+| epoch_10             |  SW  | Relu(float) |
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+| <no executed epochs> |  EC  |             |
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+| epoch_12             |  SW  | Conv(float) |
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+| <no executed epochs> |  EC  |             |
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+| epoch_14             |  SW  | Add(float)  |
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+| <no executed epochs> |  EC  |             |
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
++----------------------+------+-------------+
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+====================================================================================
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+
+Creating txt report file C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI_Reproduce/stedgeai/NPU/ai_ito_gen_analyze_report.txt
+
+PASS:  92%|█████████▏| 99/108 [00:05<00:00, 448.51it/s]
+                                                       
+elapsed time (ANALYZE): 8.834s

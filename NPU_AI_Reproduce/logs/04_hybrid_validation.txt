@@ -1,7 +1,0 @@
-mix=0.1 matches=29/30 mean_margin=0.333
-{
-  "selected_mix": 0.1,
-  "held_out_matches": 45,
-  "held_out_count": 45,
-  "held_out_mean_margin": 0.38383025527000425
-}

@@ -1,0 +1,12 @@
+{
+  "project": "C:\\STUDY\\ecg5\\ptbxl-ecg-analysis-main\\outputs\\generator\\stm32_ito_generator_ai\\MDK_Project\\ECG_Ito_Generator_AI.uvprojx",
+  "build_errors": 0,
+  "build_warnings": 0,
+  "flash_bytes": 166672,
+  "flash_limit_bytes": 524288,
+  "flash_margin_bytes": 357616,
+  "main_sram_bytes": 43856,
+  "main_sram_limit_bytes": 131072,
+  "main_sram_margin_bytes": 87216,
+  "physical_board_test": false
+}

@@ -1,0 +1,9 @@
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/ecg250_protocol.c:7:17:crc_step	3
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/ecg250_protocol.c:17:13:state	2
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/ecg250_protocol.c:18:13:reply	2
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/ecg250_protocol.c:24:13:ack	1
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/ecg250_protocol.c:14:10:ecg250_crc32	1
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/ecg250_protocol.c:29:6:ecg250_report_progress	4
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/ecg250_protocol.c:36:13:error	2
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/ecg250_protocol.c:163:6:ecg250_feed	80
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/ecg250_protocol.c:181:6:ecg250_timeout	3

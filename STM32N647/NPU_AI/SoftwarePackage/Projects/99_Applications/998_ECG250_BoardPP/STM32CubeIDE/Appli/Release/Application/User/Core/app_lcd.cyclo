@@ -1,0 +1,4 @@
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/app_lcd.c:30:6:app_lcd_init	3
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/app_lcd.c:66:10:app_lcd_get_bg_buffer	1
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/app_lcd.c:71:6:app_lcd_draw_area_update	1
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/app_lcd.c:76:6:app_lcd_draw_area_commit	2

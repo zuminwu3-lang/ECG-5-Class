@@ -1,0 +1,12 @@
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Drivers/BSP/NORFlash/norflash.c:70:24:NORFlash_Deinit	1
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Drivers/BSP/NORFlash/norflash.c:77:6:NORFlash_Reset	2
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Drivers/BSP/NORFlash/norflash.c:7:24:NORFlash_Init	17
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Drivers/BSP/NORFlash/norflash.c:97:24:NORFlash_WaitBusy	2
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Drivers/BSP/NORFlash/norflash.c:120:24:NORFlash_EnableWrite	3
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Drivers/BSP/NORFlash/norflash.c:148:24:NORFlash_EnableMemoryMappedMode	1
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Drivers/BSP/NORFlash/norflash.c:161:24:NORFlash_DisableMemoryMappedMode	1
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Drivers/BSP/NORFlash/norflash.c:174:24:NORFlash_GetMemoryMappedAddress	3
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Drivers/BSP/NORFlash/norflash.c:195:24:NORFlash_EraseChip	4
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Drivers/BSP/NORFlash/norflash.c:223:24:NORFlash_EraseSector	9
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Drivers/BSP/NORFlash/norflash.c:271:24:NORFlash_Write	6
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Drivers/BSP/NORFlash/norflash.c:328:24:NORFlash_GetMemInfo	2

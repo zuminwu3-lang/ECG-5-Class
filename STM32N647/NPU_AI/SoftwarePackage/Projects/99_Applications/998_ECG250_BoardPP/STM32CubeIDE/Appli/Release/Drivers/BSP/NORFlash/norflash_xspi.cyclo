@@ -1,0 +1,13 @@
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Drivers/BSP/NORFlash/norflash_xspi.c:3:6:NORFlash_XSPI_Init	1
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Drivers/BSP/NORFlash/norflash_xspi.c:27:6:NORFlash_XSPI_Deinit	1
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Drivers/BSP/NORFlash/norflash_xspi.c:32:29:NORFlash_XSPI_SetClock	4
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Drivers/BSP/NORFlash/norflash_xspi.c:58:29:NORFlash_XSPI_EnableMapMode	6
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Drivers/BSP/NORFlash/norflash_xspi.c:93:29:NORFlash_XSPI_DisableMapMode	1
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Drivers/BSP/NORFlash/norflash_xspi.c:104:29:NORFlash_XSPI_ConfigPHYLink	4
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Drivers/BSP/NORFlash/norflash_xspi.c:164:29:NORFlash_XSPI_CommandSendData	6
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Drivers/BSP/NORFlash/norflash_xspi.c:192:29:NORFlash_XSPI_CommandSendAddress	3
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Drivers/BSP/NORFlash/norflash_xspi.c:211:29:NORFlash_XSPI_CommandRead	6
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Drivers/BSP/NORFlash/norflash_xspi.c:239:29:NORFlash_XSPI_CommandSendAddressReadData	6
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Drivers/BSP/NORFlash/norflash_xspi.c:268:29:NORFlash_XSPI_CommandSendAddressSendData	6
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Drivers/BSP/NORFlash/norflash_xspi.c:297:29:NORFlash_XSPI_WaitStatusRegister	5
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Drivers/BSP/NORFlash/norflash_xspi.c:329:29:NORFlash_XSPI_Write	4

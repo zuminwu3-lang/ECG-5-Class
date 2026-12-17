@@ -1,0 +1,5 @@
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Drivers/BSP/HyperRAM/hyperram.c:124:31:HyperRAM_ReadRegister	3
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Drivers/BSP/HyperRAM/hyperram.c:28:24:HyperRAM_Init	8
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Drivers/BSP/HyperRAM/hyperram.c:65:24:HyperRAM_EnableMemoryMappedMode	2
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Drivers/BSP/HyperRAM/hyperram.c:89:24:HyperRAM_DisableMemoryMappedMode	1
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Drivers/BSP/HyperRAM/hyperram.c:103:24:HyperRAM_GetMemoryMappedAddress	3

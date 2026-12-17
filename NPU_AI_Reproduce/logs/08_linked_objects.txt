@@ -1,4 +1,0 @@
-"./Application/User/Core/ai_ito_decoder.o"
-"./Application/User/Core/app.o"
-"./Application/User/Core/ecg250_protocol.o"
-"./Application/User/Core/ecg_generator.o"

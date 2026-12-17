@@ -1,0 +1,11 @@
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/ecg_lcd_ui.c:95:14:wave_sample	2
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/ecg_lcd_ui.c:67:13:draw_cn	10
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/ecg_lcd_ui.c:164:13:render	13
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/ecg_lcd_ui.c:142:13:cache_wave	30
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/ecg_lcd_ui.c:201:6:ecg_lcd_init	1
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/ecg_lcd_ui.c:202:6:ecg_lcd_source	2
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/ecg_lcd_ui.c:207:6:ecg_lcd_wave_ready	1
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/ecg_lcd_ui.c:208:6:ecg_lcd_stream_ready	2
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/ecg_lcd_ui.c:212:6:ecg_lcd_lead	2
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/ecg_lcd_ui.c:213:6:ecg_lcd_result	2
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Appli/Core/Src/ecg_lcd_ui.c:220:6:ecg_lcd_progress	12

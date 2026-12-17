@@ -6,3 +6,7 @@
 *.npy -text
 *.zip -text
 *.lib -text
+
+# Keep deployment packages and their byte-level manifests unchanged.
+STM32N647/** -text
+STM32F407/generator/** -text

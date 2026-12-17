@@ -1,0 +1,15 @@
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Middlewares/STM32_MW_CAMERA/sensors/imx335/imx335.c:365:16:IMX335_ReadRegWrap	1
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Middlewares/STM32_MW_CAMERA/sensors/imx335/imx335.c:380:16:IMX335_WriteRegWrap	1
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Middlewares/STM32_MW_CAMERA/sensors/imx335/imx335.c:322:16:IMX335_WriteTable	3
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Middlewares/STM32_MW_CAMERA/sensors/imx335/imx335.c:399:9:IMX335_RegisterBusIO	3
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Middlewares/STM32_MW_CAMERA/sensors/imx335/imx335.c:440:9:IMX335_Init	5
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Middlewares/STM32_MW_CAMERA/sensors/imx335/imx335.c:483:9:IMX335_Start	3
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Middlewares/STM32_MW_CAMERA/sensors/imx335/imx335.c:503:9:IMX335_DeInit	2
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Middlewares/STM32_MW_CAMERA/sensors/imx335/imx335.c:520:9:IMX335_ReadID	2
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Middlewares/STM32_MW_CAMERA/sensors/imx335/imx335.c:548:9:IMX335_GetCapabilities	2
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Middlewares/STM32_MW_CAMERA/sensors/imx335/imx335.c:586:9:IMX335_SetGain	4
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Middlewares/STM32_MW_CAMERA/sensors/imx335/imx335.c:631:9:IMX335_SetExposure	5
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Middlewares/STM32_MW_CAMERA/sensors/imx335/imx335.c:684:9:IMX335_SetFrequency	6
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Middlewares/STM32_MW_CAMERA/sensors/imx335/imx335.c:738:9:IMX335_SetFramerate	6
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Middlewares/STM32_MW_CAMERA/sensors/imx335/imx335.c:785:9:IMX335_MirrorFlipConfig	4
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Middlewares/STM32_MW_CAMERA/sensors/imx335/imx335.c:827:9:IMX335_SetTestPattern	3

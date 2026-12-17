@@ -1,0 +1,5 @@
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Drivers/BSP/BUS/bsp_bus.c:28:9:bsp_i2c2_init	2
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Drivers/BSP/BUS/bsp_bus.c:40:9:bsp_i2c2_deinit	3
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Drivers/BSP/BUS/bsp_bus.c:56:9:bsp_i2c2_write_reg16	1
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Drivers/BSP/BUS/bsp_bus.c:66:9:bsp_i2c2_read_reg16	1
+C:/STUDY/ecg5/ptbxl-ecg-analysis-main/NPU_AI/SoftwarePackage/Projects/99_Applications/998_ECG250_BoardPP/Drivers/BSP/BUS/bsp_bus.c:76:9:bsp_bus_get_tick	1

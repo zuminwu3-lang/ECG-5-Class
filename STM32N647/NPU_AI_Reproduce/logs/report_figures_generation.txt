@@ -1,0 +1,7 @@
+C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_AI_Reproduce\figures\make_report_figures.py:22: UserWarning: Glyph 84 (T) missing from font(s) Microsoft YaHei.
+  def save(fig,name): fig.tight_layout(); fig.savefig(OUT/name,dpi=200,bbox_inches="tight",facecolor="white"); plt.close(fig)
+C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_AI_Reproduce\figures\make_report_figures.py:22: UserWarning: Glyph 8343 (\N{LATIN SUBSCRIPT SMALL LETTER L}) missing from font(s) Microsoft YaHei.
+  def save(fig,name): fig.tight_layout(); fig.savefig(OUT/name,dpi=200,bbox_inches="tight",facecolor="white"); plt.close(fig)
+C:\STUDY\ecg5\ptbxl-ecg-analysis-main\NPU_AI_Reproduce\figures\make_report_figures.py:22: UserWarning: Glyph 10003 (\N{CHECK MARK}) missing from font(s) Microsoft YaHei.
+  def save(fig,name): fig.tight_layout(); fig.savefig(OUT/name,dpi=200,bbox_inches="tight",facecolor="white"); plt.close(fig)
+generated 8 report figures
